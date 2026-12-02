@@ -141,3 +141,10 @@
 .idea-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
 .idea-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 16px; background: #fff; font-weight: 800; }
 .idea-list em { flex: none; font-style: normal; font-size: 13px; color: #C2410C; background: #FFF1E6; border-radius: 999px; padding: 3px 9px; }
+
+/* Optional page artwork (data-motif) */
+.sheet-motif { width: 24mm; height: 24mm; flex: none; margin-left: auto; }
+.sheet-landscape .sheet-motif { margin-left: 0; }
+.reward-dot.has-motif { position: relative; }
+.reward-dot .dot-motif { position: absolute; inset: 12%; width: 76%; height: 76%; opacity: .22; }
+.reward-dot.has-motif span { position: relative; }

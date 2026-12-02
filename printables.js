@@ -14,6 +14,11 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
     grape: { name: "Grape", strong: "#5A3FD6", main: "#8F7BFF", soft: "#ECE7FF", page: "#F5F2FF", border: "#DCD3FB" },
   };
   var buddyNames = { pip: "Pip", nimbus: "Nimbus", bolt: "Bolt", mochi: "Mochi", pebble: "Pebble", twinkle: "Twinkle" };
+  // Optional artwork set by a page (data-motif): drawn beside the title and on every fifth reward space.
+  var motifs = {"football": "<circle cx=\"60\" cy=\"60\" r=\"46\" fill=\"#fff\" stroke=\"#231B3D\" stroke-width=\"5\"/><path d=\"M60 42 L77 54 L70.5 74 L49.5 74 L43 54 Z\" fill=\"#231B3D\"/><path d=\"M60 42 L60 16 M77 54 L101 46 M70.5 74 L85 95 M49.5 74 L35 95 M43 54 L19 46\" stroke=\"#231B3D\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M48 18 L60 14 L72 18 L66 22 L54 22 Z M101 42 L105 55 L101 66 L96 58 L97 47 Z M80 100 L90 92 L95 80 L88 84 L82 92 Z M40 100 L30 92 L25 80 L32 84 L38 92 Z M19 42 L15 55 L19 66 L24 58 L23 47 Z\" fill=\"#231B3D\"/>", "dinosaur": "<path d=\"M30 80 Q12 84 8 68 Q18 76 32 70 Z\" fill=\"#58C23A\" stroke=\"#237A2C\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M36 58 L42 44 L50 56 L56 40 L64 54 L72 42 L78 58 Z\" fill=\"#FFC31F\" stroke=\"#237A2C\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"36\" y=\"84\" width=\"11\" height=\"17\" rx=\"5\" fill=\"#4FA83A\" stroke=\"#237A2C\" stroke-width=\"3\"/><rect x=\"66\" y=\"84\" width=\"11\" height=\"17\" rx=\"5\" fill=\"#4FA83A\" stroke=\"#237A2C\" stroke-width=\"3\"/><ellipse cx=\"56\" cy=\"74\" rx=\"30\" ry=\"21\" fill=\"#58C23A\" stroke=\"#237A2C\" stroke-width=\"3\"/><ellipse cx=\"56\" cy=\"80\" rx=\"18\" ry=\"9\" fill=\"#9BE67A\"/><path d=\"M74 64 Q80 50 86 42 L100 50 Q92 62 84 76 Z\" fill=\"#58C23A\"/><circle cx=\"94\" cy=\"40\" r=\"17\" fill=\"#58C23A\" stroke=\"#237A2C\" stroke-width=\"3\"/><path d=\"M74 64 Q80 50 84 44 M84 76 Q90 66 96 56\" fill=\"none\" stroke=\"#237A2C\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"96\" cy=\"36\" rx=\"4\" ry=\"5\" fill=\"#231B3D\"/><circle cx=\"94.6\" cy=\"34\" r=\"1.5\" fill=\"#fff\"/><ellipse cx=\"104\" cy=\"44\" rx=\"4.5\" ry=\"2.8\" fill=\"#FF6F91\" opacity=\".55\"/><path d=\"M92 46 Q97 51 103 47\" fill=\"none\" stroke=\"#231B3D\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>", "rocket": "<path d=\"M60 12 C76 24 82 44 80 70 L40 70 C38 44 44 24 60 12 Z\" fill=\"#fff\" stroke=\"#231B3D\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><path d=\"M60 12 C68 18 73 26 76 34 L44 34 C47 26 52 18 60 12 Z\" fill=\"#F4579E\" stroke=\"#231B3D\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"50\" r=\"9\" fill=\"#3AA7F5\" stroke=\"#231B3D\" stroke-width=\"4\"/><circle cx=\"57\" cy=\"47\" r=\"2.6\" fill=\"#fff\"/><path d=\"M40 58 L26 76 L40 74 Z M80 58 L94 76 L80 74 Z\" fill=\"#8F7BFF\" stroke=\"#231B3D\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M48 72 L72 72 L68 80 L52 80 Z\" fill=\"#231B3D\"/><path d=\"M52 82 C52 94 60 104 60 108 C60 104 68 94 68 82 Z\" fill=\"#FFC31F\" stroke=\"#FF8A3D\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M18 24 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z M100 92 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2 Z\" fill=\"#FFC31F\"/>"};
+  function motifSvg(kind, cls) {
+    return motifs[kind] ? '<svg class="' + (cls || "") + '" viewBox="0 0 120 120" aria-hidden="true">' + motifs[kind] + "</svg>" : "";
+  }
   var maxChores = 8;
 
   function esc(text) {
@@ -63,7 +68,7 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
       '<div class="sheet sheet-landscape" style="--strong:' + t.strong + ";--main:" + t.main + ";--soft:" + t.soft + ";--page:" + t.page + ";--border:" + t.border + '">' +
       '<div class="sheet-head">' + buddySvg(s.buddy, "sheet-buddy") +
       '<div class="sheet-title"><p class="sheet-eyebrow">' + esc(buddyNames[s.buddy]) + " and " + (s.name.trim() ? esc(s.name.trim()) : "me") + "</p>" +
-      "<h2>" + possessive(s.name) + " " + esc(s.heading || "Quest Chart") + "</h2><p>" + esc(s.subline || "Finish a quest, add a tick or a sticker. Every tick counts!") + "</p></div>" +
+      "<h2>" + possessive(s.name) + " " + esc(s.heading || "Quest Chart") + "</h2><p>" + esc(s.subline || "Finish a quest, add a tick or a sticker. Every tick counts!") + "</p></div>" + motifSvg(s.motif, "sheet-motif") +
       '<div class="sheet-week"><span>Week of</span><i></i></div></div>' +
       '<div class="sheet-grid" style="--rowh:' + rowH + 'mm"><div class="grid-corner">Quest</div>';
     days.forEach(function (d) {
@@ -91,12 +96,12 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
       '<div class="sheet sheet-portrait" style="--strong:' + t.strong + ";--main:" + t.main + ";--soft:" + t.soft + ";--page:" + t.page + ";--border:" + t.border + '">' +
       '<div class="sheet-head">' + buddySvg(s.buddy, "sheet-buddy") +
       '<div class="sheet-title"><p class="sheet-eyebrow">' + esc(buddyNames[s.buddy]) + " is cheering you on</p><h2>" + possessive(s.name) + " " + esc(s.heading || "Reward Chart") + "</h2>" +
-      "<p>" + esc(s.subline || "One sticker for every time. Fill them all to win!") + "</p></div></div>" +
+      "<p>" + esc(s.subline || "One sticker for every time. Fill them all to win!") + "</p></div>" + motifSvg(s.motif, "sheet-motif") + "</div>" +
       '<div class="reward-goal">' + iconSvg("trophy", t.strong) + "<div><span>Road to</span><strong>" + esc(s.reward.trim() || "_______________") + "</strong></div></div>" +
       '<div class="reward-grid" style="--cols:' + cols + ";--dot:" + dot + 'mm">';
     for (var i = 1; i <= n; i++) {
       var star = i % 5 === 0;
-      html += '<div class="reward-dot' + (star ? " is-star" : "") + '"><span>' + i + "</span></div>";
+      html += '<div class="reward-dot' + (star ? " is-star" : "") + (star && motifs[s.motif] ? " has-motif" : "") + '">' + (star && motifs[s.motif] ? motifSvg(s.motif, "dot-motif") : "") + "<span>" + i + "</span></div>";
     }
     html += '</div><div class="reward-prize">' + buddySvg(s.buddy, "prize-buddy") + "<div><strong>You did it!</strong><span>" + esc(rewardLine(s.reward.trim())) + "</span></div></div>";
     html += '<div class="sheet-foot">' + footer(t) + "</div></div>";
@@ -154,6 +159,7 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
       squares: [10, 15, 20, 30].indexOf(+root.getAttribute("data-squares")) >= 0 ? +root.getAttribute("data-squares") : 10,
       heading: root.getAttribute("data-heading") || "",
       subline: root.getAttribute("data-subline") || "",
+      motif: root.getAttribute("data-motif") || "",
     };
     function suggestions() {
       return D.ages[state.age] ? D.ages[state.age].chores : [];
