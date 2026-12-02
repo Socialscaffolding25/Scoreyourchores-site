@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pocket Money Calculator (UK 2026): By Age, Chores and Savings Goals</title>
+    <meta name="description" content="A free UK pocket money calculator for parents. See the average for your child’s age, add paid jobs, and work out how many weeks it takes to save for something." />
+    <link rel="canonical" href="https://scoreyourchores.com/pocket-money-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pocket Money Calculator (UK 2026): By Age, Chores and Savings Goals" />
+    <meta property="og:description" content="A free UK pocket money calculator for parents. See the average for your child’s age, add paid jobs, and work out how many weeks it takes to save for something." />
+    <meta property="og:url" content="https://scoreyourchores.com/pocket-money-calculator/" />
+    <meta property="og:site_name" content="Score Your Chores" />
+    <meta property="og:image" content="https://scoreyourchores.com/og/pocket-money-calculator.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pocket money calculator for UK families" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FF7A33" />
+    <meta name="apple-itunes-app" content="app-id=6795851917" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://scoreyourchores.com/"},{"@type":"ListItem","position":2,"name":"Pocket money by age","item":"https://scoreyourchores.com/pocket-money-by-age/"},{"@type":"ListItem","position":3,"name":"Pocket money calculator","item":"https://scoreyourchores.com/pocket-money-calculator/"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much pocket money should a child get in the UK?","acceptedAnswer":{"@type":"Answer","text":"There is no right amount. As a guide, the NatWest Rooster Money Pocket Money Index 2026 puts regular pocket money at £2.69 a week at age six, £3.27 at ten and £4.50 at thirteen, before chores and extras. The calculator shows the figure for each age from 6 to 17."}},{"@type":"Question","name":"Should pocket money be paid for chores?","acceptedAnswer":{"@type":"Answer","text":"Families do it in different ways: a flat weekly amount, extra money for bigger jobs, or points for privileges with a small fixed amount on top. The calculator lets you add paid jobs to a flat amount so you can see the weekly and yearly total."}},{"@type":"Question","name":"How long will it take my child to save up?","acceptedAnswer":{"@type":"Answer","text":"Enter the price of what they are saving for and how much they put aside each week. The calculator works out the number of weeks, rounded up."}},{"@type":"Question","name":"Does the calculator save my details?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is worked out in your browser. Nothing you type is sent anywhere or stored."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pocket money calculator","url":"https://scoreyourchores.com/pocket-money-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"publisher":{"@type":"Organization","name":"Labii Reatum LTD"},"datePublished":"2026-12-02"}</script>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/printables.css" />
+    <style>
+.calc { display: grid; gap: 18px; }
+@media (min-width: 820px) { .calc { grid-template-columns: 1fr 1fr; } }
+.calc .card { padding: 22px; }
+.calc label { display: block; margin-top: 14px; font-weight: 800; color: var(--ink); font-size: 16px; }
+.calc label:first-of-type { margin-top: 4px; }
+.calc .hint { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; font-weight: 650; }
+.calc select, .calc input { width: 100%; min-height: 48px; margin-top: 8px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 14px; font: 700 17px Figtree, sans-serif; color: var(--ink); background: #fff; box-sizing: border-box; }
+.calc select:focus, .calc input:focus { outline: 3px solid #c2410c; outline-offset: 1px; }
+.jobs { display: grid; gap: 8px; margin-top: 8px; }
+.job { display: grid; grid-template-columns: 1fr 96px; gap: 10px; align-items: center; font-weight: 700; color: var(--ink); }
+.job input { margin-top: 0; }
+.result { margin-top: 6px; font: 700 34px Fredoka, Figtree, sans-serif; color: var(--ink); }
+.result small { display: block; font: 700 15px Figtree, sans-serif; color: var(--muted); }
+.out p { margin-top: 12px; color: var(--muted); font-weight: 650; line-height: 1.55; }
+.out strong { color: var(--ink); }
+</style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="/"><svg class="buddy" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 18 L75.3 43 L103.8 49.8 L84.7 72 L87 101.2 L60 90 L33 101.2 L35.3 72 L16.2 49.8 L44.7 43 Z" fill="#FFCB2F" stroke="#FFCB2F" stroke-width="12" stroke-linejoin="round"/><ellipse cx="44" cy="46" rx="7" ry="4" fill="#fff" opacity=".55" transform="rotate(-30 44 46)"/><ellipse cx="50" cy="61" rx="5.5" ry="7" fill="#231B3D"/><ellipse cx="70" cy="61" rx="5.5" ry="7" fill="#231B3D"/><circle cx="48" cy="57.5" r="2.4" fill="#fff"/><circle cx="68" cy="57.5" r="2.4" fill="#fff"/><ellipse cx="38" cy="71" rx="6.5" ry="4" fill="#FF6F91" opacity=".5"/><ellipse cx="82" cy="71" rx="6.5" ry="4" fill="#FF6F91" opacity=".5"/><path d="M54 70 Q60 77 66 70" fill="none" stroke="#231B3D" stroke-width="3.6" stroke-linecap="round"/><g transform="translate(0 -16)"><path d="M42 39 L39 15 L51 26 L60 11 L69 26 L81 15 L78 39 Z" fill="#FFF3CF" stroke="#E0A000" stroke-width="2.2" stroke-linejoin="round"/><circle cx="60" cy="31" r="3.8" fill="#FF5FA8"/></g></svg><span>Score Your Chores</span></a>
+        <div class="nav-links" aria-label="Site pages">
+          <a href="/printable-chore-charts/">Free chore charts</a>
+          <a href="/chores-for-kids-by-age/">Chores by age</a>
+          <a href="/support/">Support</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="wrap page-hero">
+        <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/pocket-money-by-age/">Pocket money by age</a></li><li aria-current="page">Pocket money calculator</li></ol>
+        <p class="eyebrow section-eyebrow">Free tool for parents</p>
+        <h1>Pocket money calculator (UK 2026)</h1>
+        <p class="intro">See what children of the same age get across the UK, add any jobs you pay for, and work out how long it takes to save for something. Everything is worked out in your browser and nothing you type is stored or sent anywhere.</p>
+      </div>
+<section><div class="wrap"><div class="calc">
+<form class="card" id="pm" onsubmit="return false" aria-describedby="pm-note">
+<h2>Your plan</h2>
+<label for="age">Child’s age</label><select id="age"><option value="6">6</option><option value="7">7</option><option value="8" selected>8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option></select>
+<label for="flat">Weekly pocket money you give (£)<span class="hint">Leave at 0 to see the UK average on its own.</span></label><input id="flat" type="number" min="0" max="100" step="0.10" value="0" inputmode="decimal" />
+<label>Paid jobs each week</label><span class="hint" id="jobs-hint">How many times a week, at the UK average paid per job. Leave at 0 if everyday jobs are unpaid.</span>
+<div class="jobs"><div class="job"><span id="j0l">Making the bed <small class="hint" style="display:inline">(avg £0.28)</small></span><input id="j0" type="number" min="0" max="21" step="1" value="0" inputmode="numeric" aria-labelledby="j0l" aria-describedby="jobs-hint" /></div><div class="job"><span id="j1l">Walking the dog <small class="hint" style="display:inline">(avg £1.15)</small></span><input id="j1" type="number" min="0" max="21" step="1" value="0" inputmode="numeric" aria-labelledby="j1l" aria-describedby="jobs-hint" /></div><div class="job"><span id="j2l">Gardening <small class="hint" style="display:inline">(avg £1.38)</small></span><input id="j2" type="number" min="0" max="21" step="1" value="0" inputmode="numeric" aria-labelledby="j2l" aria-describedby="jobs-hint" /></div><div class="job"><span id="j3l">Cleaning windows <small class="hint" style="display:inline">(avg £1.65)</small></span><input id="j3" type="number" min="0" max="21" step="1" value="0" inputmode="numeric" aria-labelledby="j3l" aria-describedby="jobs-hint" /></div><div class="job"><span id="j4l">Washing the car <small class="hint" style="display:inline">(avg £3.36)</small></span><input id="j4" type="number" min="0" max="21" step="1" value="0" inputmode="numeric" aria-labelledby="j4l" aria-describedby="jobs-hint" /></div><div class="job"><span id="j5l">Mowing the lawn <small class="hint" style="display:inline">(avg £3.52)</small></span><input id="j5" type="number" min="0" max="21" step="1" value="0" inputmode="numeric" aria-labelledby="j5l" aria-describedby="jobs-hint" /></div></div>
+<label for="goal">Saving up for something? Price (£)</label><input id="goal" type="number" min="0" max="10000" step="0.01" value="0" inputmode="decimal" />
+<label for="save">How much a week goes into savings (£)</label><input id="save" type="number" min="0" max="100" step="0.10" value="0" inputmode="decimal" />
+</form>
+<div class="card out" aria-live="polite">
+<h2>The numbers</h2>
+<p>UK average at <strong id="o-age">8</strong>: <strong id="o-reg">£2.88</strong> a week regular pocket money, or <strong id="o-tot">£5.10</strong> once chores and extras are included.</p>
+<div class="result" id="o-week">£0.00<small>a week with your plan</small></div>
+<p id="o-year">That is £0.00 over a year.</p>
+<p id="o-goal"></p>
+<p id="pm-note" class="source">Averages from the NatWest Rooster Money Pocket Money Index 2026 (families using the Rooster Card, March 2025 to February 2026). They describe what those children received, not what every family should give. Job prices are the average paid per job in the same report.</p>
+</div>
+</div></div></section>
+<section><div class="wrap"><p class="eyebrow section-eyebrow">Not ready for money?</p><h2>Points first, pocket money later</h2><div class="tips"><article class="card"><h3>Under sixes</h3><p>Many families use stickers or points before money makes sense. <a class="link" href="/reward-chart/">Print a free reward chart</a>.</p></article><article class="card"><h3>Rewards that aren’t money</h3><p>Screen time, choosing dinner or a day out can mean more than coins. <a class="link" href="/reward-ideas-for-kids/">See reward ideas</a>.</p></article><article class="card"><h3>Pocket money by age</h3><p>The full table from six to seventeen, with what chores pay. <a class="link" href="/pocket-money-by-age/">See the chart</a>.</p></article></div></div></section>
+<section><div class="wrap"><h2>Questions parents ask</h2><div class="faq"><details><summary>How much pocket money should a child get in the UK?</summary><p>There is no right amount. As a guide, the NatWest Rooster Money Pocket Money Index 2026 puts regular pocket money at £2.69 a week at age six, £3.27 at ten and £4.50 at thirteen, before chores and extras. The calculator shows the figure for each age from 6 to 17.</p></details><details><summary>Should pocket money be paid for chores?</summary><p>Families do it in different ways: a flat weekly amount, extra money for bigger jobs, or points for privileges with a small fixed amount on top. The calculator lets you add paid jobs to a flat amount so you can see the weekly and yearly total.</p></details><details><summary>How long will it take my child to save up?</summary><p>Enter the price of what they are saving for and how much they put aside each week. The calculator works out the number of weeks, rounded up.</p></details><details><summary>Does the calculator save my details?</summary><p>No. Everything is worked out in your browser. Nothing you type is sent anywhere or stored.</p></details></div><div class="actions"><a class="button" href="/pocket-money-by-age/">Pocket money by age</a><a class="button" href="/chore-ideas-for-kids/">Chore ideas by age</a><a class="button" href="/printable-chore-charts/">Free chore charts</a></div></div></section>
+<script>
+(function(){var A={"6": [2.69, 4.58], "7": [2.79, 4.77], "8": [2.88, 5.1], "9": [3.07, 5.52], "10": [3.27, 6.08], "11": [3.56, 7.3], "12": [4.01, 9.15], "13": [4.5, 11.5], "14": [5.1, 13.97], "15": [5.66, 16.34], "16": [6.68, 21.26], "17": [7.95, 22.56]},J=[0.28, 1.15, 1.38, 1.65, 3.36, 3.52];
+function n(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>0?v:0}
+function gbp(v){return "£"+v.toFixed(2)}
+function run(){var a=document.getElementById("age").value,d=A[a];document.getElementById("o-age").textContent=a;document.getElementById("o-reg").textContent=gbp(d[0]);document.getElementById("o-tot").textContent=gbp(d[1]);
+var w=n("flat");for(var i=0;i<J.length;i++)w+=Math.min(n("j"+i),21)*J[i];
+document.getElementById("o-week").firstChild.nodeValue=gbp(w);document.getElementById("o-year").textContent="That is "+gbp(w*52)+" over a year.";
+var g=n("goal"),s=n("save"),o=document.getElementById("o-goal");
+if(g>0&&s>0){var k=Math.ceil(g/s);o.textContent="Saving "+gbp(s)+" a week, "+gbp(g)+" takes "+k+(k===1?" week":" weeks")+" (about "+Math.max(1,Math.round(k/4.33))+(Math.round(k/4.33)>1?" months":" month")+").";}
+else if(g>0){o.textContent="Add how much goes into savings each week to see how long it takes.";} else o.textContent="";}
+document.getElementById("pm").addEventListener("input",run);run();})();
+</script>
+      <section><div class="wrap"><div class="app-band"><svg class="" viewBox="0 0 120 120" aria-hidden="true"><g><ellipse cx="60" cy="111" rx="32" ry="5" fill="#231B3D" opacity="0.12"></ellipse><ellipse cx="45" cy="104" rx="10" ry="6" fill="#4FA83A"></ellipse><ellipse cx="75" cy="104" rx="10" ry="6" fill="#4FA83A"></ellipse><path d="M60 36 C60 29 60 25 61 19" stroke="#3E8F2C" stroke-width="4" stroke-linecap="round" fill="none"></path><path d="M61 21 C54 9 40 10 37 18 C45 25 55 26 61 21 Z" fill="#4FBF3A"></path><path d="M61 21 C67 8 82 8 85 16 C78 24 67 26 61 21 Z" fill="#66D049"></path><path d="M60 34 C88 34 100 56 100 76 C100 97 83 106 60 106 C37 106 20 97 20 76 C20 56 32 34 60 34 Z" fill="#7ED957"></path><ellipse cx="60" cy="94" rx="22" ry="9" fill="#9BE67A"></ellipse><ellipse cx="37" cy="52" rx="8" ry="4.5" fill="#FFFFFF" opacity="0.45" rotation="-32" transform-origin="37  52" transform="rotate(-32)"></ellipse><g><ellipse cx="47" cy="64" rx="6.5" ry="8" fill="#231B3D"></ellipse><ellipse cx="73" cy="64" rx="6.5" ry="8" fill="#231B3D"></ellipse><circle cx="45" cy="60.5" r="2.4" fill="#FFFFFF"></circle><circle cx="71" cy="60.5" r="2.4" fill="#FFFFFF"></circle><ellipse cx="35" cy="75" rx="6.5" ry="4" fill="#FF6F91" opacity="0.5"></ellipse><ellipse cx="85" cy="75" rx="6.5" ry="4" fill="#FF6F91" opacity="0.5"></ellipse><path d="M53 74 Q60 82 67 74" fill="none" stroke="#231B3D" stroke-width="3.6" stroke-linecap="round"></path></g></g></svg><div><h2>Want the chart to cheer back?</h2><p>Score Your Chores is the same idea on your phone, for iPhone and Android. Kids wake up their own Buddy, finish quests with a press-and-hold, and save points for rewards you choose. You approve everything in two taps. Free for two children, no ads, no child accounts.</p></div><div class="actions"><a class="button primary" href="https://apps.apple.com/gb/app/scoreyourchores/id6795851917?pt=129232788&amp;ct=web-pocket-money-calculator&amp;mt=8">App Store</a><a class="button primary" href="https://play.google.com/store/apps/details?id=com.scoreyourchores.app&amp;referrer=utm_source%3Dscoreyourchores%26utm_campaign%3Dweb-pocket-money-calculator">Google Play</a></div></div></div></section>
+    </main>
+    <footer>
+      <div class="footer-inner">
+        <p>Copyright © 2026 Labii Reatum LTD · <a class="link" href="/about/">About</a> · <a class="link" href="/privacy/">Privacy</a> · <a class="link" href="/terms/">Terms</a></p>
+        <p>Contact: <a class="link" href="mailto:info@labiireatum.co.uk">info@labiireatum.co.uk</a></p>
+      </div>
+    </footer>
+    
+  </body>
+</html>
