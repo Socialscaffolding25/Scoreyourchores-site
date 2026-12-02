@@ -348,6 +348,17 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
     printRoot.innerHTML = "";
   });
 
+  // Grown-ups only: a short note above the first chart maker about the parent survey and the drawing competition,
+  // shown until the survey closes. Plain links, no tracking.
+  (function () {
+    var first = document.querySelector("[data-maker]");
+    if (!first || Date.now() > Date.parse("2027-01-03T00:00:00Z") || location.pathname.indexOf("/survey") === 0) return;
+    var note = document.createElement("p");
+    note.className = "maker-note";
+    note.innerHTML = '<strong>Grown-ups:</strong> take our 2-minute <a class="link" href="/survey/">Chores in Britain survey</a>, and help your child <a class="link" href="/design-a-buddy/">design a Buddy</a> for the app (free to enter, closes 31 January).';
+    first.parentNode.insertBefore(note, first);
+  })();
+
   Array.prototype.forEach.call(document.querySelectorAll("[data-maker]"), function (root) {
     lastStage = mount(root);
   });

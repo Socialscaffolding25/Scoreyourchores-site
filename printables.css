@@ -148,3 +148,6 @@
 .reward-dot.has-motif { position: relative; }
 .reward-dot .dot-motif { position: absolute; inset: 12%; width: 76%; height: 76%; opacity: .22; }
 .reward-dot.has-motif span { position: relative; }
+
+.maker-note { margin: 0 0 16px; padding: 12px 16px; border-radius: 14px; background: #fff4ec; border: 2px solid #f9d8c2; color: #231b3d; font-weight: 650; line-height: 1.5; }
+@media print { .maker-note { display: none; } }
