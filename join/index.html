@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Join our family league | Score Your Chores</title>
+    <meta name="description" content="You've been invited to a family league on Score Your Chores. Each week, see which families fill their Family Cup." />
+    <meta property="og:title" content="You're invited to our family league" />
+    <meta property="og:description" content="Each week we see which families fill their Family Cup on Score Your Chores. Free for two children." />
+    <meta property="og:image" content="https://scoreyourchores.com/og/league-invite.jpg" />
+    <link rel="canonical" href="https://scoreyourchores.com/" />
+    <style>
+      body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #fff7ec; color: #2b2233; }
+      main { max-width: 460px; margin: 0 auto; padding: 32px 20px 48px; }
+      h1 { font-size: 28px; line-height: 1.15; margin: 0 0 12px; }
+      p { font-size: 17px; line-height: 1.5; margin: 0 0 16px; }
+      .code { display: block; margin: 8px 0 6px; padding: 18px 12px; border-radius: 20px; background: #fff; border: 2px solid #eadfd2; text-align: center; font-size: 40px; font-weight: 900; letter-spacing: 8px; font-variant-numeric: tabular-nums; }
+      button.copy { display: block; width: 100%; padding: 12px; border-radius: 14px; border: 2px solid #eadfd2; background: #fff; font: inherit; font-weight: 800; color: #2b2233; margin: 0 0 22px; cursor: pointer; }
+      a.button { display: block; text-align: center; padding: 15px 18px; border-radius: 16px; font-weight: 800; text-decoration: none; margin: 0 0 12px; }
+      .primary { background: #ff7a2f; color: #fff; }
+      ol { padding-left: 22px; margin: 0 0 18px; }
+      li { font-size: 16px; line-height: 1.5; margin: 0 0 6px; }
+      .card { background: #fff; border: 2px solid #eadfd2; border-radius: 20px; padding: 16px 18px; margin: 0 0 18px; }
+      small { color: #6d6275; font-size: 14px; line-height: 1.5; display: block; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>You’re invited to a family league</h1>
+      <p>Each week the league sees which families filled their own Family Cup in Score Your Chores. Every family aims at its own goal, so big and small families can both win a medal.</p>
+
+      <div id="has-code" hidden>
+        <p style="margin-bottom:4px"><strong>Your league code</strong></p>
+        <span class="code" id="code" aria-live="polite"></span>
+        <button class="copy" id="copy" type="button">Copy the code</button>
+      </div>
+
+      <a class="button primary" href="https://apps.apple.com/gb/app/scoreyourchores/id6795851917?pt=129232788&amp;ct=league-invite&amp;mt=8">Download on the App Store</a>
+      <a class="button primary" href="https://play.google.com/store/apps/details?id=com.scoreyourchores.app&amp;referrer=utm_source%3Dscoreyourchores%26utm_campaign%3Dleague-invite">Get it on Google Play</a>
+
+      <div class="card">
+        <p style="margin-bottom:8px"><strong>How to join</strong></p>
+        <ol>
+          <li>Open Score Your Chores and set up your family (free for two children).</li>
+          <li>Go to <strong>Family</strong>, then <strong>Family league</strong>, then <strong>I have a code</strong>.</li>
+          <li>Type the code, pick your nickname and tap <strong>Ask to join</strong>.</li>
+          <li>Tell the family who invited you your nickname, so they know to let you in.</li>
+        </ol>
+        <small>Other families only ever see your nickname, such as Brave Otters, and how much of your Cup you filled. Never names, ages, chores or photos. Codes work for 7 days. <a href="/privacy/#leagues">How leagues handle data</a>.</small>
+      </div>
+      <small>Family leagues are in Score Your Chores 1.5 and later.</small>
+    </main>
+    <script>
+      (function () {
+        var raw = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (!/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/.test(raw)) return;
+        document.getElementById("code").textContent = raw;
+        document.getElementById("has-code").hidden = false;
+        document.getElementById("copy").addEventListener("click", function () {
+          var b = this;
+          (navigator.clipboard ? navigator.clipboard.writeText(raw) : Promise.reject()).then(function () { b.textContent = "Copied"; }, function () { b.textContent = "Press and hold the code to copy it"; });
+        });
+      })();
+    </script>
+  </body>
+</html>
