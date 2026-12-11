@@ -11,7 +11,7 @@
         var android = /android/i.test(navigator.userAgent);
         // Which part of the app a share came from (?from=sunday-scores), so App Store Connect and Play can count it.
         var from = (new URLSearchParams(location.search).get("from") || "").toLowerCase();
-        var ct = /^(sunday-scores|recap|league-invite|invite-family)$/.test(from) ? "app-" + from : "get-link";
+        var ct = /^(sunday-scores|sunday-line|recap|league-invite|invite-family)$/.test(from) ? "app-" + from : "get-link";
         if (!android) location.replace("https://apps.apple.com/gb/app/scoreyourchores/id6795851917?pt=129232788&ct=" + ct + "&mt=8");
         else if (true) location.replace("https://play.google.com/store/apps/details?id=com.scoreyourchores.app&referrer=utm_source%3Dscoreyourchores%26utm_campaign%3D" + ct);
         else document.documentElement.className = "android";
