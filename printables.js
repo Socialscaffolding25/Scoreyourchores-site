@@ -27,6 +27,57 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
     return /\b(en-US|en-CA|fr-CA|es-(US|MX|CO|CL|VE))\b/i.test(lang) && !/^en-GB/i.test(navigator.language || "") ? "letter" : "a4";
   }
 
+  // The pages are written in British English. Visitors in the US and Canada see their own words on the chart itself.
+  var american = /^en-(US|CA)/i.test(navigator.language || "") || document.documentElement.lang === "en-US";
+  var AMERICAN = {
+    "Help lay the table": "Help set the table",
+    "Lay the table": "Set the table",
+    "Pull the duvet up": "Pull the covers up",
+    "Clothes in the basket": "Clothes in the hamper",
+    "Dirty clothes in the basket": "Dirty clothes in the hamper",
+    "Pack your school bag": "Pack your backpack",
+    "Tidy your bedroom": "Clean up your bedroom",
+    "Tidy your room": "Clean your room",
+    "Bedroom tidy": "Clean bedroom",
+    "Tidy toys before bed": "Pick up toys before bed",
+    "Tidy toys to make room": "Pick up toys to make room",
+    "Help unpack the shopping": "Help put away groceries",
+    "Help with the weekly shop": "Help with the groceries",
+    "Bins out": "Take out the trash",
+    "Bins out (bin day)": "Trash out (trash day)",
+    "Bins and recycling out": "Trash and recycling out",
+    "Recycling (bin day)": "Recycling (pickup day)",
+    "Rubbish in the bin": "Trash in the trash can",
+    "Hoover a room": "Vacuum a room",
+    "Hoover the house": "Vacuum the house",
+    "Hoover your room": "Vacuum your room",
+    "Hoover (Saturday)": "Vacuum (Saturday)",
+    "Make your packed lunch": "Pack your lunch",
+    "Wash up": "Wash the dishes",
+    "Food shop with a list": "Grocery shop with a list",
+    "Help in the garden": "Help in the yard",
+    "Pyjamas on": "Pajamas on",
+    "Practise something": "Practice something",
+    "Uniform ready": "Tomorrow’s clothes out",
+    "Tidy Room Checklist": "Clean Room Checklist",
+    "Film night": "Movie night",
+    "A dinosaur film night": "A dinosaur movie night",
+    "A superhero film night": "A superhero movie night",
+    "Finish a quest, add a tick or a sticker. Every tick counts!": "Finish a quest, add a check or a sticker. Every one counts!",
+    "Tick each job when it’s done. You’ve got this!": "Check off each job when it’s done. You’ve got this!",
+    "Tick each habit on the days you do it. Watch the week fill up!": "Check off each habit on the days you do it. Watch the week fill up!",
+    "Tick each step before you leave. Beat the clock every day this week!": "Check off each step before you leave. Beat the clock every day this week!",
+    "Tick every step and your room is done!": "Check off every step and your room is done!",
+    "Tick them all, then enjoy your screen time!": "Check them all off, then enjoy your screen time!",
+    "One tick for every step, then lights out. Sweet dreams!": "One check for every step, then lights out. Sweet dreams!",
+    "A fresh start for a new year. Tick each one every day!": "A fresh start for a new year. Check off each one every day!",
+    "Every quest is a mission. Tick it off to reach the stars!": "Every quest is a mission. Check it off to reach the stars!",
+  };
+  function local(text) {
+    return american && Object.prototype.hasOwnProperty.call(AMERICAN, text) ? AMERICAN[text] : text;
+  }
+  var colourWord = american && !/^en-CA/i.test(navigator.language || "") ? "Color" : "Colour";
+
   function esc(text) {
     return String(text).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -74,7 +125,7 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
       '<div class="sheet sheet-landscape" style="--strong:' + t.strong + ";--main:" + t.main + ";--soft:" + t.soft + ";--page:" + t.page + ";--border:" + t.border + '">' +
       '<div class="sheet-head">' + buddySvg(s.buddy, "sheet-buddy") +
       '<div class="sheet-title"><p class="sheet-eyebrow">' + esc(buddyNames[s.buddy]) + " and " + (s.name.trim() ? esc(s.name.trim()) : "me") + "</p>" +
-      "<h2>" + possessive(s.name) + " " + esc(s.heading || "Quest Chart") + "</h2><p>" + esc(s.subline || "Finish a quest, add a tick or a sticker. Every tick counts!") + "</p></div>" + motifSvg(s.motif, "sheet-motif") +
+      "<h2>" + possessive(s.name) + " " + esc(s.heading || "Quest Chart") + "</h2><p>" + esc(s.subline || local("Finish a quest, add a tick or a sticker. Every tick counts!")) + "</p></div>" + motifSvg(s.motif, "sheet-motif") +
       '<div class="sheet-week"><span>Week of</span><i></i></div></div>' +
       '<div class="sheet-grid" style="--rowh:' + rowH + 'mm"><div class="grid-corner">Quest</div>';
     days.forEach(function (d) {
@@ -160,16 +211,20 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
       theme: root.getAttribute("data-theme") || "bubblegum",
       age: age,
       chores: [],
-      goal: root.getAttribute("data-goal") || "",
-      reward: root.getAttribute("data-reward") || "",
+      goal: local(root.getAttribute("data-goal") || ""),
+      reward: local(root.getAttribute("data-reward") || ""),
       squares: [10, 15, 20, 30].indexOf(+root.getAttribute("data-squares")) >= 0 ? +root.getAttribute("data-squares") : 10,
-      heading: root.getAttribute("data-heading") || "",
-      subline: root.getAttribute("data-subline") || "",
+      heading: local(root.getAttribute("data-heading") || ""),
+      subline: local(root.getAttribute("data-subline") || ""),
       motif: root.getAttribute("data-motif") || "",
       paper: defaultPaper(),
     };
     function suggestions() {
-      return D.ages[state.age] ? D.ages[state.age].chores : [];
+      return D.ages[state.age]
+        ? D.ages[state.age].chores.map(function (c) {
+            return [local(c[0]), c[1]];
+          })
+        : [];
     }
     function pickDefaults() {
       var a = D.ages[state.age];
@@ -182,7 +237,7 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
     if (kind === "chores" && preset) {
       state.chores = preset.split("|").map(function (item) {
         var parts = item.split("~");
-        return { title: parts[0], icon: D.icons[parts[1]] ? parts[1] : "star" };
+        return { title: local(parts[0]), icon: D.icons[parts[1]] ? parts[1] : "star" };
       });
     }
     applyLink(state, kind);
@@ -218,8 +273,8 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
           "</div>"
       );
       html += field(
-        "Colour",
-        '<div class="theme-pick" role="radiogroup" aria-label="Colour">' +
+        colourWord,
+        '<div class="theme-pick" role="radiogroup" aria-label="' + colourWord + '">' +
           themeIds
             .map(function (id) {
               return '<button type="button" role="radio" aria-checked="' + (state.theme === id) + '" aria-label="' + themes[id].name + '" data-theme="' + id + '" style="--sw:' + themes[id].main + '"></button>';
