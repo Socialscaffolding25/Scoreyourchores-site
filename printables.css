@@ -434,3 +434,25 @@
 .money-log b { align-self: center; padding-left: 3mm; font-size: 9.5pt; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--strong); }
 .money-log i { display: flex; align-items: center; padding-left: 3mm; border-radius: 2.5mm; background: #fff; border: 0.5mm solid var(--border); font: 700 11pt Fredoka, Figtree, sans-serif; color: var(--border); }
 /* end money charts */
+
+/* Behaviour charts (behaviour.js) */
+.maker textarea { box-sizing: border-box; width: 100%; padding: 10px 14px; border: 2px solid var(--line); border-radius: 14px; background: #fff; color: inherit; font: 700 16px/1.45 Figtree, sans-serif; resize: vertical; }
+.maker textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+.sheet-behave .grid-box i { max-width: 17mm; max-height: 82%; border-color: var(--main); }
+.sheet-behave .grid-chore { font-size: 14pt; }
+.behave-proud { display: flex; align-items: flex-end; gap: 4mm; min-height: 13mm; padding: 2mm 5mm 3.5mm; border-radius: 4mm; background: #fff; border: 0.5mm solid var(--border); }
+.behave-proud span { font: 700 12pt/1 Fredoka, Figtree, sans-serif; color: var(--strong); white-space: nowrap; }
+.behave-proud i { flex: 1; border-bottom: 0.4mm solid var(--border); }
+.sheet-behave.is-class { gap: 3.5mm; }
+.sheet-behave.is-class .sheet-buddy { width: 24mm; height: 24mm; }
+.sheet-behave.is-class h2 { font-size: 25pt; }
+.sheet-behave.is-class .sheet-week { width: 40mm; }
+.sheet-behave.is-class .reward-goal { padding: 2.5mm 6mm; }
+.sheet-behave.is-class .reward-goal strong { font-size: 18pt; }
+.class-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr repeat(5, 20mm) 20mm; grid-template-rows: 7.5mm; grid-auto-rows: var(--rowh); align-content: start; gap: 0.9mm; }
+.class-grid > b { display: flex; align-items: center; justify-content: center; border-radius: 2mm; background: var(--main); color: #fff; font: 700 11pt Fredoka, Figtree, sans-serif; }
+.class-grid > b.is-name { justify-content: flex-start; padding-left: 3mm; }
+.class-grid > span, .class-grid > i { border-radius: 1.6mm; background: #fff; border: 0.3mm solid var(--border); }
+.class-grid > span { display: flex; align-items: center; min-width: 0; padding-left: 3mm; overflow: hidden; font-size: 10.5pt; font-weight: 800; line-height: 1; white-space: nowrap; }
+.class-grid > .is-sum { background: var(--soft); }
+/* end behaviour charts */
