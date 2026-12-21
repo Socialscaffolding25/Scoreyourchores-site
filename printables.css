@@ -239,3 +239,34 @@
 .wheel-who i { flex: 1; min-width: 20mm; height: 8mm; border-bottom: 0.5mm solid var(--strong); }
 .maker .wheel-reset { font-weight: 800; }
 .maker[data-wheel] .name-list input { border-left-width: 2px; }
+
+/* Screen time contract and tokens (screentime.js) */
+.sheet-pact { gap: 4.5mm; }
+.sheet-pact h2 { font-size: 25pt; }
+.sheet-pact .sheet-buddy { width: 25mm; height: 25mm; }
+.pact-times { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.pact-times div { display: flex; align-items: center; justify-content: space-between; gap: 3mm; min-height: 15mm; padding: 0 5mm; border-radius: 4mm; background: var(--soft); }
+.pact-times span { font-size: 11pt; font-weight: 800; }
+.pact-times strong { font-family: Fredoka, Figtree, sans-serif; font-size: 19pt; white-space: nowrap; color: var(--strong); }
+.pact-times i { width: 30mm; height: 9mm; border-bottom: 0.5mm solid var(--strong); }
+.pact-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 5fr 3.6fr; gap: 4mm; }
+.pact-box { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 4mm 5mm; border: 0.5mm solid var(--border); border-radius: 5mm; background: #fff; }
+.pact-box h3 { display: flex; align-items: center; gap: 2.5mm; margin: 0 0 1.5mm; font-family: Fredoka, Figtree, sans-serif; font-size: 15pt; line-height: 1.15; color: var(--strong); }
+.pact-box ul { flex: 1; min-height: 0; display: grid; align-content: space-evenly; gap: 1.4mm; margin: 0; padding: 0; list-style: none; }
+.pact-box li { position: relative; min-height: 6.5mm; padding-left: 9mm; font-size: 13.5pt; font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; }
+.pact-box li::before { content: ""; position: absolute; left: 0; top: 0.2mm; box-sizing: border-box; width: 5.6mm; height: 5.6mm; border: 0.5mm solid var(--strong); border-radius: 1.4mm; }
+.pact-box .is-tight li { font-size: 11.5pt; line-height: 1.2; }
+.pact-box li.is-blank::after { content: ""; position: absolute; left: 8.5mm; right: 0; bottom: 0; border-bottom: 0.4mm dashed var(--strong); }
+.pact-oops { display: flex; align-items: baseline; gap: 2mm; padding: 3.5mm 5mm; border-radius: 4mm; background: var(--soft); font-size: 12pt; font-weight: 700; }
+.pact-oops b { flex: none; color: var(--strong); }
+.pact-oops i { flex: 1; border-bottom: 0.4mm solid var(--strong); }
+.pact-sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+.pact-sign p { font-size: 9.5pt; font-weight: 800; color: #5e5877; }
+.pact-sign i { display: block; height: 11mm; margin-bottom: 1.2mm; border-bottom: 0.5mm solid var(--strong); }
+.sheet-tokens { gap: 3mm; padding: 9mm 10mm 8mm; background: #fff; }
+.token-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 2.5mm; }
+.token { box-sizing: border-box; min-width: 0; display: grid; grid-template-columns: 17mm 1fr; align-items: center; align-content: center; gap: 1.5mm 2mm; padding: 2mm 3mm; border: 0.6mm dashed var(--strong); border-radius: 5mm; background: var(--soft); text-align: center; overflow: hidden; }
+.token-buddy { width: 17mm; height: 17mm; }
+.token strong { display: block; font-family: Fredoka, Figtree, sans-serif; font-size: 27pt; line-height: 1; color: var(--strong); }
+.token b { font-size: 9pt; font-weight: 900; color: var(--strong); }
+.token span { grid-column: 1 / -1; font-size: 8.5pt; font-weight: 800; line-height: 1.2; color: #231b3d; overflow-wrap: anywhere; }
