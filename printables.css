@@ -464,3 +464,23 @@
 .sticker { display: block; flex: none; font-family: Fredoka, Figtree, sans-serif; font-weight: 700; }
 @media print { #print-root.is-letter .sheet-stickers { zoom: 1; } }
 /* end sticker sheets */
+
+/* Bingo cards (bingo.js) */
+.sheet-bingo h2 { font-size: 34pt; }
+.bingo-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 2.5mm; }
+.sheet-bingo .bingo-box { box-sizing: border-box; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5mm; padding: 2mm; border: 0.6mm solid var(--main); border-radius: 5mm; background: #fff; color: #231b3d; font: 800 13pt/1.15 Figtree, sans-serif; text-align: center; cursor: pointer; }
+.bingo-box svg { width: 13mm; height: 13mm; flex: none; opacity: 0.85; }
+.bingo-box span { overflow-wrap: anywhere; }
+.bingo-box.is-free { background: var(--soft); border-style: dashed; color: var(--strong); font-family: Fredoka, Figtree, sans-serif; cursor: default; }
+.bingo-box.is-free svg { width: 20mm; height: 20mm; opacity: 1; }
+.is-3 .bingo-box { font-size: 17pt; }
+.is-3 .bingo-box svg { width: 20mm; height: 20mm; }
+.is-5 .bingo-box { font-size: 10.5pt; gap: 1.5mm; padding: 1.2mm; }
+.is-5 .bingo-box svg { width: 10mm; height: 10mm; }
+.is-5 .bingo-box.is-free svg { width: 16mm; height: 16mm; }
+.bingo-wins { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.bingo-wins div { padding: 2.5mm 5mm 3mm; border-radius: 4mm; background: var(--soft); }
+.bingo-wins span { font-size: 9.5pt; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--strong); }
+.bingo-wins i { display: block; min-height: 8mm; border-bottom: 0.4mm solid var(--strong); font: 700 14pt/8mm Fredoka, Figtree, sans-serif; font-style: normal; color: #231b3d; white-space: nowrap; overflow: hidden; }
+.maker .print-btn, .maker [data-shuffle] { font-weight: 800; }
+/* end bingo cards */
