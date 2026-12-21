@@ -518,3 +518,27 @@
 h3 + .chore-list { margin-top: 10px; }
 .maker-section .intro { margin-bottom: 24px; }
 /* end chore lists by age */
+
+/* One page in parts (panels.js) */
+.panel-kids { margin-top: 8px; }
+.time-list { display: grid; gap: 8px; margin-top: 10px; }
+.time-list label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 800; }
+.time-list input { width: 150px; min-height: 44px; padding: 0 10px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: inherit; font: 700 16px Figtree, sans-serif; }
+.sheet-panels { gap: 3.5mm; padding: 9mm 10mm 7mm; background: #fff; }
+.sheet-panels .sheet-buddy { width: 24mm; height: 24mm; }
+.sheet-panels .sheet-week { width: 42mm; }
+.sheet-panels section { padding: 2.2mm 3.5mm 1.6mm; border: 0.6mm solid var(--main); border-radius: 5mm; background: var(--page); }
+.sheet-panels header { display: flex; align-items: center; gap: 2.5mm; height: 11mm; margin: 0; padding: 0; border: 0; background: none; position: static; }
+.sheet-panels header svg { width: 11mm; height: 11mm; flex: none; }
+.sheet-panels h3 { flex: 1; min-width: 0; margin: 0; color: var(--strong); font: 700 20pt/1.1 Fredoka, Figtree, sans-serif; }
+.sheet-panels ul { margin: 0; padding: 0; list-style: none; }
+.sheet-panels li { display: flex; align-items: center; gap: 2.5mm; height: var(--rowh); border-top: 0.3mm solid var(--border); font-size: clamp(12.5pt, calc(var(--rowh) * 0.4), 17pt); font-weight: 800; line-height: 1.1; }
+.sheet-panels li > svg { width: min(8mm, calc(var(--rowh) - 1.2mm)); height: min(8mm, calc(var(--rowh) - 1.2mm)); flex: none; }
+.sheet-panels li > span { flex: 1; min-width: 0; }
+.sheet-panels time { width: 22mm; flex: none; align-self: stretch; display: flex; align-items: center; border-right: 0.3mm dashed var(--main); color: var(--strong); font-size: 11pt; font-weight: 900; }
+.p-days { display: grid; grid-auto-flow: column; grid-auto-columns: var(--day); justify-items: center; align-items: center; flex: none; }
+.p-days span { font-size: 9pt; font-weight: 900; color: var(--strong); }
+.p-days i { box-sizing: border-box; width: min(8mm, calc(var(--rowh) - 1.4mm)); height: min(8mm, calc(var(--rowh) - 1.4mm)); border: 0.6mm solid var(--main); border-radius: 50%; background: #fff; }
+.sheet-panels .sheet-goal { flex: none; max-width: none; }
+.sheet-panels .sheet-foot { margin-top: auto; }
+/* end one page in parts */
