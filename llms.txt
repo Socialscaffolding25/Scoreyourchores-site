@@ -8,6 +8,9 @@ Available on iPhone (App Store) and Android (Google Play: https://play.google.co
 - Works on one shared family phone; each child has their own card and Buddy.
 - Parents approve chores, set rewards (screen time, choosing dinner, days out) and can track optional pocket money, which they hand over themselves. The app never moves real money.
 - Weekly "Family Cup" team goal and a Sunday Scores reveal with awards.
+- Chores can take turns: set one to rotate between children and the app shows whose go is next, like a chore rota.
+- Teen mode from age 11 or 12 (a plain list, no cartoon Buddy), and grown-ups can have their own list of jobs.
+- Family Leagues: families compare how much of their own Family Cup they filled each week, under a nickname, with no names or ages shared.
 - Grown-up PIN; kids never see prices or buy buttons.
 - Free printable chore charts and reward charts on the website, no sign-up.
 
