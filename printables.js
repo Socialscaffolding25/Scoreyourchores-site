@@ -335,6 +335,18 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
               .join("") +
             "</div>"
         );
+        if (root.hasAttribute("data-pick-motif")) {
+          html += field(
+            "Add a picture (optional)",
+            '<div class="seg" role="radiogroup" aria-label="Add a picture">' +
+              [["", "None"], ["dinosaur", "Dinosaur"], ["unicorn", "Unicorn"], ["digger", "Digger"], ["mermaid", "Mermaid"], ["superhero", "Superhero"], ["football", american ? "Soccer" : "Football"], ["rocket", "Rocket"]]
+                .map(function (o) {
+                  return '<button type="button" role="radio" aria-checked="' + (state.motif === o[0]) + '" data-motif="' + o[0] + '">' + o[1] + "</button>";
+                })
+                .join("") +
+              "</div>"
+          );
+        }
       }
       html += field(
         "Paper",
@@ -394,6 +406,7 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
         state.age = b.getAttribute("data-age");
         pickDefaults();
       } else if (b.getAttribute("data-squares")) state.squares = Number(b.getAttribute("data-squares"));
+      else if (b.hasAttribute("data-motif")) state.motif = b.getAttribute("data-motif");
       else if (b.getAttribute("data-paper")) state.paper = b.getAttribute("data-paper");
       else if (b.getAttribute("data-chore")) {
         var title = b.getAttribute("data-chore");
@@ -479,6 +492,7 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
     colourWord: colourWord,
     buddySvg: buddySvg,
     iconSvg: iconSvg,
+    motifSvg: motifSvg,
     footer: footer,
     defaultPaper: defaultPaper,
     printSheet: printSheet,
