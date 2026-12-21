@@ -170,3 +170,17 @@
 .theme-grid a { display: grid; gap: 8px; color: var(--ink); font-weight: 800; text-decoration: none; }
 .theme-grid img { width: 100%; height: auto; aspect-ratio: 794 / 1123; object-fit: cover; object-position: top; border: 2px solid var(--line); border-radius: 14px; background: #fff; }
 .theme-grid a:hover span { text-decoration: underline; }
+
+/* Family chore chart and chore rota (family-chart.js) */
+.sheet-grid.is-weekly { grid-template-columns: 76mm repeat(4, 1fr); }
+.grid-name { box-sizing: border-box; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 1mm; padding: 0 1.6mm; border-radius: 3.5mm; background: var(--soft); border: 0.5mm solid var(--border); }
+.grid-name b { min-width: 0; overflow: hidden; font-family: Fredoka, Figtree, sans-serif; font-weight: 700; color: var(--strong); white-space: nowrap; }
+.grid-name > i { flex: none; width: 5.2mm; height: 5.2mm; border-radius: 50%; background: #fff; border: 0.4mm solid var(--strong); }
+.grid-name.is-blank { background: #fff; }
+.grid-name.is-blank b { flex: 1; height: 55%; border-bottom: 0.4mm dashed var(--border); }
+.is-weekly .grid-name { flex-direction: column; justify-content: center; gap: 0.6mm; }
+.is-weekly .grid-name b { line-height: 1.1; }
+.day-dots { display: flex; gap: 0.9mm; }
+.day-dots i { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 4.4mm; height: 4.4mm; border-radius: 50%; background: #fff; border: 0.3mm solid var(--strong); font-style: normal; font-size: 5.5pt; font-weight: 800; color: #5e5877; }
+.name-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.maker .name-list input { border-left-width: 8px; }

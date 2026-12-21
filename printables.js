@@ -59,7 +59,15 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
     "Pyjamas on": "Pajamas on",
     "Practise something": "Practice something",
     "Uniform ready": "Tomorrow’s clothes out",
+    "Wipe the kitchen sides": "Wipe the counters",
+    "Tidy the living room": "Pick up the living room",
+    "Hoover the living room": "Vacuum the living room",
+    "Make packed lunches": "Pack lunches",
+    "Mum": "Mom",
     "Tidy Room Checklist": "Clean Room Checklist",
+    "Same jobs for a week, then everyone swaps. Tick each day as it’s done.": "Same jobs for a week, then everyone swaps. Check off each day as it’s done.",
+    "Write a name in each box, then tick it when the job’s done.": "Write a name in each box, then check it off when the job’s done.",
+    "Find your name, do the job, tick the circle.": "Find your name, do the job, check the circle.",
     "Film night": "Movie night",
     "A dinosaur film night": "A dinosaur movie night",
     "A superhero film night": "A superhero movie night",
@@ -444,4 +452,20 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
   Array.prototype.forEach.call(document.querySelectorAll("[data-maker]"), function (root) {
     lastStage = mount(root);
   });
+
+  // Shared with family-chart.js, which draws the family chore chart and the chore rota.
+  window.__SYC_KIT = {
+    themes: themes,
+    esc: esc,
+    local: local,
+    colourWord: colourWord,
+    buddySvg: buddySvg,
+    iconSvg: iconSvg,
+    footer: footer,
+    defaultPaper: defaultPaper,
+    printSheet: printSheet,
+    setPrintStage: function (stage) {
+      lastStage = stage;
+    },
+  };
 })();
