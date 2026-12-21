@@ -28,6 +28,25 @@
     ["Clean the bathroom sink", "bath", 0.5, 1, 1],
     ["Mow the lawn", "plant", 3, 8, 1],
   ];
+  // UK words, US words, picture, pounds, dollars, times a week. No price means a job they do as part of the family.
+  var teenJobs = [
+    ["Do your own laundry", "Do your own laundry", "shirt", 0, 0, 1],
+    ["Clean up after dinner", "Clean up after dinner", "dishes", 0, 0, 3],
+    ["Cook dinner for everyone", "Cook dinner for everyone", "cook", 2, 4, 1],
+    ["Clean the bathroom", "Clean the bathroom", "bath", 2, 4, 1],
+    ["Hoover the house", "Vacuum the house", "vacuum", 2, 4, 1],
+    ["Wash the car", "Wash the car", "car", 4, 8, 1],
+    ["Bins and recycling out", "Trash and recycling out", "bin", 0, 0, 2],
+    ["Keep your room tidy", "Keep your room clean", "toys", 0, 0, 1],
+    ["Change your bed sheets", "Change your bed sheets", "bed", 0, 0, 1],
+    ["Mow the lawn", "Mow the lawn", "plant", 4, 10, 1],
+    ["Walk the dog", "Walk the dog", "paw", 1, 1, 3],
+    ["Food shop with a list", "Grocery run with a list", "list", 2, 4, 1],
+    ["Clean out the fridge", "Clean out the fridge", "sparkle", 2, 4, 1],
+    ["Clean the windows", "Wash the windows", "sparkle", 3, 6, 1],
+    ["Weed the garden", "Pull the weeds", "plant", 3, 6, 1],
+    ["Help with homework", "Help with homework", "book", 1, 2, 2],
+  ];
   var words = { "£": ["Pocket money", "pocket money"], "$": ["Allowance", "allowance"], "€": ["Pocket money", "pocket money"] };
 
   // The page language decides the words. The kit already knows it, so ask it with a job it translates.
@@ -52,7 +71,7 @@
   }
   function head(s, title, line, week) {
     return (
-      '<div class="sheet-head">' + K.buddySvg(s.buddy, "sheet-buddy") + '<div class="sheet-title"><h2' + (title.length > 30 ? ' style="font-size:23pt"' : "") + ">" + K.esc(title) + "</h2><p>" + line + "</p></div>" +
+      '<div class="sheet-head">' + (s.buddy === "none" ? "" : K.buddySvg(s.buddy, "sheet-buddy")) + '<div class="sheet-title"><h2' + (title.length > 30 ? ' style="font-size:23pt"' : "") + ">" + K.esc(title) + "</h2><p>" + line + "</p></div>" +
       (week ? '<div class="sheet-week"><span>Week of</span><i></i></div>' : "") + "</div>"
     );
   }
@@ -68,6 +87,11 @@
     return Math.round((paid + s.regular) * 100) / 100;
   }
 
+  // On the teen chart a job with no price is one they do anyway. Elsewhere it is a blank to fill in by hand.
+  function free(s, j) {
+    return s.teen && s.mode === "jobs" && !j.price;
+  }
+
   function jobSheet(s) {
     var t = K.themes[s.theme];
     var rows = s.jobs.length ? s.jobs : [{ title: "Your first job", icon: "star", price: 0, times: 7 }];
@@ -79,11 +103,11 @@
       (priced ? '<div class="grid-day">Pays</div>' : "") + '<div class="grid-day">One circle each time you do it</div>' + (priced ? '<div class="grid-day">Earned</div>' : "");
     rows.forEach(function (j) {
       html += '<div class="grid-chore"><span class="chip">' + K.iconSvg(j.icon, t.strong) + "</span><span>" + K.esc(j.title) + "</span></div>";
-      if (priced) html += '<div class="money-pays">' + (s.mode === "jobs" && j.price ? money(j.price, s.sign) : s.sign + "<i></i>") + "</div>";
+      if (priced) html += '<div class="money-pays">' + (s.mode === "jobs" && j.price ? money(j.price, s.sign) : free(s, j) ? "<small>Not paid</small>" : s.sign + "<i></i>") + "</div>";
       html += '<div class="money-ticks">';
       for (var i = 0; i < j.times; i += 1) html += "<i>" + (j.times === 7 ? dayLetters[i] : "") + "</i>";
       html += "</div>";
-      if (priced) html += '<div class="money-pays is-earned">' + s.sign + "<i></i></div>";
+      if (priced) html += '<div class="money-pays is-earned">' + (free(s, j) ? "" : s.sign + "<i></i>") + "</div>";
     });
     html += '</div><div class="money-sum">';
     if (s.mode === "set") {
@@ -117,9 +141,10 @@
     var saving = root.getAttribute("data-money") === "saving";
     var sign = signs[root.getAttribute("data-sign")] ? root.getAttribute("data-sign") : /^en-(US|CA|AU|NZ)/i.test(navigator.language || "") ? "$" : "£";
     if (sign === "£" && /^en-(CA|AU|NZ)/i.test(navigator.language || "")) sign = "$";
-    var catalogue = jobs.map(function (j) { return { title: K.local(j[0]), icon: j[1], price: sign === "$" ? j[3] : j[2], times: j[4] }; });
+    var teen = root.getAttribute("data-set") === "teen";
+    var catalogue = teen ? teenJobs.map(function (j) { return { title: say(j[0], j[1]), icon: j[2], price: sign === "$" ? j[4] : j[3], times: j[5] }; }) : jobs.map(function (j) { return { title: K.local(j[0]), icon: j[1], price: sign === "$" ? j[3] : j[2], times: j[4] }; });
     var state = {
-      name: "", goal: "", sign: sign, regular: 0, amount: saving ? 30 : 0, steps: 20, mode: "jobs",
+      name: "", goal: "", teen: teen, sign: sign, regular: 0, amount: saving ? 30 : 0, steps: 20, mode: "jobs",
       word: root.getAttribute("data-word") || "Pocket Money Chart",
       buddy: root.getAttribute("data-buddy") || "twinkle", theme: root.getAttribute("data-theme") || "lime", paper: K.defaultPaper(),
       jobs: catalogue.slice(0, 6).map(copy),
@@ -173,7 +198,7 @@
         html += K.field("How many steps?", K.radios("How many steps", "steps", [[10, 10], [20, 20], [25, 25]], state.steps));
       } else html += jobControls();
       html += K.field("Currency", K.radios("Currency", "sign", [["£", "£"], ["$", "$"], ["€", "€"]], state.sign));
-      html += K.field("Pick a Buddy", '<div class="buddy-pick" role="radiogroup" aria-label="Buddy">' + buddies.map(function (b) { return '<button type="button" role="radio" aria-checked="' + (state.buddy === b[0]) + '" data-buddy="' + b[0] + '">' + K.buddySvg(b[0]) + "<span>" + b[1] + "</span></button>"; }).join("") + "</div>");
+      html += K.field("Pick a Buddy", '<div class="buddy-pick" role="radiogroup" aria-label="Buddy">' + (teen ? [["none", "No Buddy"]] : []).concat(buddies).map(function (b) { return '<button type="button" role="radio" aria-checked="' + (state.buddy === b[0]) + '" data-buddy="' + b[0] + '">' + (b[0] === "none" ? K.iconSvg("close", "currentColor") : K.buddySvg(b[0])) + "<span>" + b[1] + "</span></button>"; }).join("") + "</div>");
       html += K.field(K.colourWord, '<div class="theme-pick" role="radiogroup" aria-label="' + K.colourWord + '">' + Object.keys(K.themes).map(function (id) { return '<button type="button" role="radio" aria-checked="' + (state.theme === id) + '" aria-label="' + K.themes[id].name + '" data-theme="' + id + '" style="--sw:' + K.themes[id].main + '"></button>'; }).join("") + "</div>");
       html += K.field("Paper", K.radios("Paper size", "paper", [["a4", "A4"], ["letter", "US Letter"]], state.paper));
       html += '<button type="button" class="button primary print-btn" data-print>Print or save as PDF</button>';

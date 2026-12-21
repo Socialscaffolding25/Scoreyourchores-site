@@ -563,3 +563,4 @@ h3 + .chore-list { margin-top: 10px; }
 .rules-sign i { height: 12mm; border-bottom: 0.5mm solid var(--strong); }
 .sheet-rules .sheet-foot { margin-top: auto; }
 /* end house rules poster */
+.money-pays small { font: 800 9.5pt Figtree, sans-serif; }
