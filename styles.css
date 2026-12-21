@@ -289,3 +289,4 @@ h1, h2, h3, .brand { font-family: Fredoka, Figtree, ui-rounded, system-ui, sans-
 .video-facade:hover .video-play, .video-facade:focus-visible .video-play { opacity: 1; transform: scale(1.06); }
 .video-facade:focus-visible { outline: 4px solid var(--yellow); outline-offset: -4px; }
 .video-note { margin-top: 12px; color: var(--muted); font-size: 14px; font-weight: 650; }
+main h2 + ul:not([class]), main h2 + ol:not([class]) { margin-top: 14px; }

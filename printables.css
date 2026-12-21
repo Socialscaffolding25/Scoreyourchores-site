@@ -151,3 +151,22 @@
 
 .maker-note { margin: 0 0 16px; padding: 12px 16px; border-radius: 14px; background: #fff4ec; border: 2px solid #f9d8c2; color: #231b3d; font-weight: 650; line-height: 1.5; }
 @media print { .maker-note { display: none; } }
+
+/* US Letter is a little shorter than A4, so the A4 sheet is scaled to fit and centred. */
+@media print { #print-root.is-letter .sheet { zoom: 0.938; margin-inline: auto; } }
+
+/* Picture of the finished chart under the maker */
+.chart-shot { display: grid; gap: 22px; align-items: center; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); margin: 0; }
+.chart-shot img { display: block; width: 100%; height: auto; border-radius: 16px; border: 2px solid var(--line); box-shadow: 0 14px 30px rgba(35, 27, 61, 0.12); }
+.chart-shot figcaption { color: var(--muted); font-weight: 700; line-height: 1.6; }
+.chart-shot figcaption h2 { color: var(--ink); }
+.chart-shot figcaption p { margin: 10px 0 0; }
+@media (max-width: 640px) { .chart-shot { grid-template-columns: 1fr; } .chart-shot img { max-width: 340px; } }
+.chart-shot.is-wide { grid-template-columns: minmax(260px, 560px) minmax(0, 1fr); }
+@media (max-width: 760px) { .chart-shot.is-wide { grid-template-columns: 1fr; } }
+
+/* Themed charts on the hub page */
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin-top: 22px; }
+.theme-grid a { display: grid; gap: 8px; color: var(--ink); font-weight: 800; text-decoration: none; }
+.theme-grid img { width: 100%; height: auto; aspect-ratio: 794 / 1123; object-fit: cover; object-position: top; border: 2px solid var(--line); border-radius: 14px; background: #fff; }
+.theme-grid a:hover span { text-decoration: underline; }
