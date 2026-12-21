@@ -468,7 +468,7 @@
 /* Bingo cards (bingo.js) */
 .sheet-bingo h2 { font-size: 34pt; }
 .bingo-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 2.5mm; }
-.sheet-bingo .bingo-box { box-sizing: border-box; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5mm; padding: 2mm; border: 0.6mm solid var(--main); border-radius: 5mm; background: #fff; color: #231b3d; font: 800 13pt/1.15 Figtree, sans-serif; text-align: center; cursor: pointer; }
+.bingo-box { box-sizing: border-box; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5mm; padding: 2mm; border: 0.6mm solid var(--main); border-radius: 5mm; background: #fff; color: #231b3d; font: 800 13pt/1.15 Figtree, sans-serif; text-align: center; cursor: pointer; }
 .bingo-box svg { width: 13mm; height: 13mm; flex: none; opacity: 0.85; }
 .bingo-box span { overflow-wrap: anywhere; }
 .bingo-box.is-free { background: var(--soft); border-style: dashed; color: var(--strong); font-family: Fredoka, Figtree, sans-serif; cursor: default; }
@@ -482,5 +482,39 @@
 .bingo-wins div { padding: 2.5mm 5mm 3mm; border-radius: 4mm; background: var(--soft); }
 .bingo-wins span { font-size: 9.5pt; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--strong); }
 .bingo-wins i { display: block; min-height: 8mm; border-bottom: 0.4mm solid var(--strong); font: 700 14pt/8mm Fredoka, Figtree, sans-serif; font-style: normal; color: #231b3d; white-space: nowrap; overflow: hidden; }
-.maker .print-btn, .maker [data-shuffle] { font-weight: 800; }
 /* end bingo cards */
+
+/* Chore lists by age (chorelist.js) */
+.list-add { flex-wrap: wrap; }
+.list-add input { flex: 1 1 100%; }
+.list-add button { flex: 1; }
+.maker-note .link { color: #b53c0a; font-weight: 800; }
+.sheet-ages { gap: 4mm; padding: 9mm 10mm 8mm; background: #fff; }
+.sheet-ages h2 { font-size: 36pt; }
+.sheet-ages .sheet-buddy { width: 24mm; height: 24mm; }
+.ages-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 3mm; }
+.ages-grid section { display: flex; flex-direction: column; min-width: 0; padding: 2.4mm 3.5mm; border: 0.5mm solid var(--main); border-radius: 4mm; background: var(--page); }
+.ages-grid h3 { align-self: start; margin: 0 0 1.4mm; padding: 0.7mm 4mm; border-radius: 5mm; background: var(--strong); color: #fff; font: 700 13pt/1.25 Fredoka, Figtree, sans-serif; }
+.ages-grid p { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; font-size: 7.5pt; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--strong); }
+.ages-grid ul { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); grid-auto-flow: column; gap: 0 2.5mm; margin: 0; padding: 0; list-style: none; }
+.ages-grid li { display: flex; align-items: center; gap: 1.6mm; min-width: 0; font-size: 9.8pt; font-weight: 800; line-height: 1.1; }
+.ages-grid li svg { width: 5mm; height: 5mm; flex: none; }
+.ages-grid ol { margin: 0; padding-left: 6mm; display: grid; gap: 1.4mm; align-content: space-evenly; flex: 1; }
+.ages-grid ol li { display: list-item; font-size: 11pt; }
+.sheet-list h2 { font-size: 34pt; }
+.list-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.list-cols section, .list-extra { padding: 4mm 5mm; border: 0.6mm solid var(--border); border-radius: 5mm; background: #fff; min-width: 0; }
+.sheet-list h3 { margin: 0 0 2mm; color: var(--strong); font: 700 17pt/1.2 Fredoka, Figtree, sans-serif; }
+.sheet-list ul { margin: 0; padding: 0; list-style: none; }
+.list-cols li { display: flex; align-items: center; gap: 2.5mm; height: var(--rowh); font-size: 14pt; font-weight: 800; line-height: 1.15; }
+.sheet-list li b { width: 7mm; height: 7mm; flex: none; border: 0.7mm solid var(--main); border-radius: 1.8mm; background: #fff; }
+.sheet-list li svg { width: 7mm; height: 7mm; flex: none; }
+.list-extra h3 { display: flex; justify-content: space-between; }
+.list-extra h3 span { width: 32mm; text-align: center; font-size: 12pt; }
+.list-extra li { display: flex; align-items: center; gap: 2.5mm; height: 11mm; font-size: 13pt; font-weight: 800; }
+.list-extra li span { flex: 1; }
+.list-extra li i { width: 32mm; height: 8.5mm; flex: none; border: 0.6mm dashed var(--main); border-radius: 2mm; font-style: normal; }
+.intro + h3, .chore-list + h3 { margin-top: 24px; }
+h3 + .chore-list { margin-top: 10px; }
+.maker-section .intro { margin-bottom: 24px; }
+/* end chore lists by age */
