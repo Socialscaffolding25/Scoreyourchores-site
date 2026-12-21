@@ -542,3 +542,24 @@ h3 + .chore-list { margin-top: 10px; }
 .sheet-panels .sheet-goal { flex: none; max-width: none; }
 .sheet-panels .sheet-foot { margin-top: auto; }
 /* end one page in parts */
+
+/* House rules poster (rules.js) */
+.rule-notes label { display: grid; gap: 4px; }
+.rule-notes input { width: 100%; box-sizing: border-box; }
+.sheet-rules { gap: 4mm; padding: 10mm 12mm 7mm; background: var(--page); }
+.sheet-rules .sheet-buddy { width: 27mm; height: 27mm; }
+.sheet-rules ol { display: grid; gap: 3.2mm; margin: 0; padding: 0; list-style: none; }
+.sheet-rules li { display: flex; align-items: center; gap: 5mm; box-sizing: border-box; height: var(--rowh); padding: 0 5mm 0 3mm; border: 0.7mm solid var(--main); border-radius: 5mm; background: #fff; }
+.sheet-rules li b { display: grid; place-items: center; width: calc(min(var(--rowh), 30mm) - 6mm); height: calc(min(var(--rowh), 30mm) - 6mm); flex: none; border-radius: 4mm; background: var(--soft); }
+.sheet-rules li svg { width: 70%; height: 70%; }
+.sheet-rules li div { flex: 1; min-width: 0; }
+.sheet-rules li strong { display: block; color: #221b3a; font: 700 var(--rule)/1.08 Fredoka, Figtree, sans-serif; }
+.sheet-rules li span { display: block; margin-top: 1mm; color: #51496b; font-size: clamp(11.5pt, calc(var(--rowh) * 0.4), 15pt); font-weight: 700; line-height: 1.2; }
+.sheet-rules li em { color: var(--strong); font-style: normal; font-weight: 900; }
+.sheet-rules li span i { display: inline-block; width: 60%; height: 5mm; border-bottom: 0.4mm solid var(--main); }
+.sheet-rules.is-ink li b { background: none; border: 0.5mm solid var(--main); box-sizing: border-box; }
+.rules-sign h3 { margin: 0 0 1mm; color: var(--strong); font: 700 15pt/1.2 Fredoka, Figtree, sans-serif; }
+.rules-sign div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; }
+.rules-sign i { height: 12mm; border-bottom: 0.5mm solid var(--strong); }
+.sheet-rules .sheet-foot { margin-top: auto; }
+/* end house rules poster */
