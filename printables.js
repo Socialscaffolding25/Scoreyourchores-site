@@ -453,8 +453,26 @@ window.__SYC = {"buddies":{"pip":"<g><ellipse cx=\"60\" cy=\"111\" rx=\"32\" ry=
     lastStage = mount(root);
   });
 
-  // Shared with family-chart.js, which draws the family chore chart and the chore rota.
+  // Shared with family-chart.js (family chore chart, chore rota) and coupons.js.
+  function field(label, inner) {
+    var tag = inner.indexOf("<input") === 0 ? "label" : "div";
+    return "<" + tag + ' class="field"><span class="field-label">' + label + "</span>" + inner + "</" + tag + ">";
+  }
+  function radios(label, name, options, current) {
+    return (
+      '<div class="seg" role="radiogroup" aria-label="' + label + '">' +
+      options
+        .map(function (o) {
+          return '<button type="button" role="radio" aria-checked="' + (String(current) === String(o[0])) + '" data-' + name + '="' + o[0] + '">' + o[1] + "</button>";
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+
   window.__SYC_KIT = {
+    field: field,
+    radios: radios,
     themes: themes,
     esc: esc,
     local: local,

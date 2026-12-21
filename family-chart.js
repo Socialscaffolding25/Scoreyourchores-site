@@ -90,22 +90,6 @@
     );
   }
 
-  function field(label, inner) {
-    var tag = inner.indexOf("<input") === 0 ? "label" : "div";
-    return "<" + tag + ' class="field"><span class="field-label">' + label + "</span>" + inner + "</" + tag + ">";
-  }
-  function radios(label, name, options, current) {
-    return (
-      '<div class="seg" role="radiogroup" aria-label="' + label + '">' +
-      options
-        .map(function (o) {
-          return '<button type="button" role="radio" aria-checked="' + (String(current) === String(o[0])) + '" data-' + name + '="' + o[0] + '">' + o[1] + "</button>";
-        })
-        .join("") +
-      "</div>"
-    );
-  }
-
   function mount(root) {
     var state = {
       title: "",
@@ -131,9 +115,9 @@
 
     function renderControls() {
       var full = state.jobs.length >= maxJobs;
-      var html = field("How many people?", radios("How many people", "count", [2, 3, 4, 5, 6].map(function (n) { return [n, n]; }), state.count));
+      var html = K.field("How many people?", K.radios("How many people", "count", [2, 3, 4, 5, 6].map(function (n) { return [n, n]; }), state.count));
       if (state.mode !== "blank") {
-        html += field(
+        html += K.field(
           "Names",
           '<div class="name-list">' +
             state.names
@@ -145,13 +129,13 @@
             "</div>"
         );
       }
-      html += field("Sharing the jobs", radios("Sharing the jobs", "mode", Object.keys(modes).map(function (m) { return [m, modes[m]]; }), state.mode));
+      html += K.field("Sharing the jobs", K.radios("Sharing the jobs", "mode", Object.keys(modes).map(function (m) { return [m, modes[m]]; }), state.mode));
       var list = jobs.concat(
         state.jobs.filter(function (j) {
           return !jobs.some(function (k) { return k.title === j.title; });
         })
       );
-      html += field(
+      html += K.field(
         "Jobs (" + state.jobs.length + " of " + maxJobs + ")",
         '<div class="chore-pick">' +
           list
@@ -162,9 +146,9 @@
             .join("") +
           '</div><form class="add-chore"><input type="text" maxlength="28" placeholder="Add your own job" aria-label="Add your own job" /><button type="submit"' + (full ? " disabled" : "") + ">Add</button></form>"
       );
-      html += field("Title (optional)", '<input type="text" maxlength="24" autocomplete="off" data-k="title" placeholder="e.g. The Smith Family" value="' + K.esc(state.title) + '" />');
-      html += field("Our treat (optional)", '<input type="text" maxlength="30" autocomplete="off" data-k="goal" placeholder="e.g. Pizza night" value="' + K.esc(state.goal) + '" />');
-      html += field(
+      html += K.field("Title (optional)", '<input type="text" maxlength="24" autocomplete="off" data-k="title" placeholder="e.g. The Smith Family" value="' + K.esc(state.title) + '" />');
+      html += K.field("Our treat (optional)", '<input type="text" maxlength="30" autocomplete="off" data-k="goal" placeholder="e.g. Pizza night" value="' + K.esc(state.goal) + '" />');
+      html += K.field(
         K.colourWord,
         '<div class="theme-pick" role="radiogroup" aria-label="' + K.colourWord + '">' +
           Object.keys(K.themes)
@@ -174,7 +158,7 @@
             .join("") +
           "</div>"
       );
-      html += field("Paper", radios("Paper size", "paper", [["a4", "A4"], ["letter", "US Letter"]], state.paper));
+      html += K.field("Paper", K.radios("Paper size", "paper", [["a4", "A4"], ["letter", "US Letter"]], state.paper));
       html += '<button type="button" class="button primary print-btn" data-print>Print or save as PDF</button>';
       html += '<p class="maker-note">Free, no sign-up. The names stay on this page. Choose “Save as PDF” in the print window to keep a copy.</p>';
       controls.innerHTML = html;
