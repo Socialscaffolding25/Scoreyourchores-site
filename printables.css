@@ -111,6 +111,7 @@
 .app-band h2 { color: #fff; font-size: clamp(26px, 4vw, 36px); }
 .app-band p { margin-top: 10px; color: #d9d2ff; font-weight: 650; line-height: 1.6; }
 .app-band .button.primary { background: #ffc31f; border-color: #ffc31f; color: #231b3d; }
+.app-band .link { color: #ffe27a; }
 .prose { max-width: 760px; }
 .prose p { margin-top: 16px; color: var(--muted); font-size: 17px; font-weight: 650; line-height: 1.7; }
 .prose h2 { margin-top: 8px; }
@@ -392,4 +393,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .oc-buddy svg { transition: none; } }
 @media (max-width: 480px) { .maker .oc-tray button { width: 46px; height: 46px; } }
+.data-table.compare-table { min-width: 640px; }
+.data-table.compare-table tbody th { width: 24%; }
 /* end online chart */
