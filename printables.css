@@ -564,3 +564,113 @@ h3 + .chore-list { margin-top: 10px; }
 .sheet-rules .sheet-foot { margin-top: auto; }
 /* end house rules poster */
 .money-pays small { font: 800 9.5pt Figtree, sans-serif; }
+
+/* Chore cards and punch cards (cards.js). Real sizes: 3.5 x 2.5 in and 3.5 x 2 in. */
+.sheet-cards { align-items: center; justify-content: space-between; gap: 0; padding: 7mm 10mm 5mm; background: #fff; }
+.sheet-cards.is-letter-size { width: 215.9mm; height: 279.4mm; padding: 5mm 10mm 3mm; }
+@media print { #print-root.is-letter .sheet-cards { zoom: 1; } }
+.sheet-cards .sheet-foot { width: 100%; }
+.sheet-cards.is-letter-size .sheet-qr, .sheet-cards.is-letter-size .sheet-qr svg { width: 13mm; height: 13mm; }
+.card-grid { flex: none; display: grid; grid-template-columns: repeat(2, 88.9mm); grid-auto-rows: 63.5mm; border: 0.25mm dashed #a9a3c4; border-width: 0.25mm 0 0 0.25mm; }
+.is-punch .card-grid { grid-auto-rows: 50.8mm; }
+.cut-card { box-sizing: border-box; min-width: 0; padding: 2.4mm; border: 0.25mm dashed #a9a3c4; border-width: 0 0.25mm 0.25mm 0; }
+.card-in { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5mm; padding: 3mm 3.5mm 2.4mm; border: 0.6mm solid var(--main); border-radius: 3.5mm; background: var(--page); overflow: hidden; }
+.card-top { display: flex; align-items: center; gap: 3mm; }
+.card-top b { flex: none; display: flex; align-items: center; justify-content: center; width: 13mm; height: 13mm; border-radius: 50%; background: #fff; border: 0.5mm solid var(--border); }
+.card-top b svg { width: 8mm; height: 8mm; }
+.card-top strong { flex: 1; min-width: 0; font: 700 16pt/1.08 Fredoka, Figtree, sans-serif; color: #231b3d; overflow-wrap: anywhere; }
+.card-top strong.is-long { font-size: 14pt; }
+.cut-card .is-line { align-self: flex-end; height: 8mm; border-bottom: 0.4mm solid var(--main); }
+.cut-card ol { display: grid; gap: 2.2mm; margin: 0; padding: 0; list-style: none; }
+.cut-card li { display: flex; align-items: center; gap: 2.4mm; font: 700 11.5pt/1.15 Figtree, sans-serif; color: #231b3d; }
+.cut-card li i { flex: none; box-sizing: border-box; width: 5.4mm; height: 5.4mm; border: 0.5mm solid var(--strong); border-radius: 1.2mm; background: #fff; }
+.cut-card u { display: inline-block; text-decoration: none; min-width: 9mm; height: 1em; border-bottom: 0.35mm solid var(--strong); vertical-align: baseline; }
+.cut-card li u { flex: 1; height: 5mm; border-color: var(--border); }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 3mm; min-height: 6mm; font: 800 9pt/1 Figtree, sans-serif; color: #5e5877; }
+.card-foot em { padding: 1.4mm 3mm; border-radius: 5mm; background: var(--strong); color: #fff; font: 700 10.5pt/1 Fredoka, Figtree, sans-serif; white-space: nowrap; }
+.is-ink .card-foot em, .card-foot em.is-blank { background: #fff; color: var(--strong); box-shadow: inset 0 0 0 0.4mm var(--strong); }
+.cut-card.is-plain .card-in { align-items: center; text-align: center; }
+.cut-card.is-plain .card-top { flex: 1; flex-direction: column; justify-content: center; }
+.cut-card.is-plain .card-top b { width: 22mm; height: 22mm; }
+.cut-card.is-plain .card-top b svg { width: 13mm; height: 13mm; }
+.cut-card.is-plain .card-top strong { flex: none; font-size: 18pt; }
+.cut-card.is-plain .card-top strong.is-line { align-self: center; width: 55mm; }
+.cut-card.is-plain .card-foot { width: 100%; }
+.punch-top { display: flex; align-items: center; gap: 2.5mm; }
+.punch-buddy { flex: none; width: 15mm; height: 15mm; }
+.punch-top div { flex: 1; min-width: 0; }
+.punch-top small { display: block; font: 900 6.8pt/1.2 Figtree, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--strong); }
+.punch-top strong { display: block; font: 700 15pt/1.1 Fredoka, Figtree, sans-serif; color: #231b3d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.punch-top strong.is-long { font-size: 11.5pt; }
+.punch-top strong.is-line { height: 5.6mm; width: 40mm; }
+.punch-top span { display: block; margin-top: 0.6mm; font: 700 8.2pt/1.2 Figtree, sans-serif; color: #5e5877; }
+.punch-row { display: grid; grid-template-columns: repeat(5, 8mm); justify-content: space-between; gap: 1.4mm 0; }
+.punch-row.is-5 { grid-template-columns: repeat(5, 12mm); }
+.punch-row i { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 8mm; height: 8mm; border: 0.45mm solid var(--main); border-radius: 50%; background: #fff; }
+.punch-row.is-5 i { width: 12mm; height: 12mm; }
+.punch-row i svg { width: 60%; height: 60%; opacity: 0.55; }
+.punch-row i.is-last { background: var(--soft); border-color: var(--strong); }
+.punch-row i.is-last svg { opacity: 1; }
+.punch-win { font: 800 8.8pt/1.1 Figtree, sans-serif; color: #5e5877; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.punch-win.is-long { font-size: 7.8pt; }
+.punch-win b { color: #231b3d; }
+.punch-win u { min-width: 38mm; }
+.card-worth { border: 2px solid var(--line); border-radius: 16px; background: #fff; }
+.card-worth summary { padding: 12px 16px; font-weight: 800; cursor: pointer; }
+.card-worth .time-list { padding: 0 14px 14px; }
+/* end chore cards */
+
+/* Calendars: Lent, kindness and monthly chores (calendar.js) */
+.sheet-cal { gap: 3.5mm; padding: 8mm 10mm 6mm; }
+.sheet-cal .sheet-buddy { width: 21mm; height: 21mm; }
+.sheet-cal .sheet-head { gap: 5mm; }
+.sheet-cal .sheet-title h2 { font-size: 30pt; line-height: 1.05; }
+.sheet-cal .sheet-title h2.is-long { font-size: 24pt; }
+.sheet-cal .sheet-title p:last-child { margin-top: 0.8mm; }
+.cal-year { flex: none; padding: 1.5mm 5mm; border-radius: 8mm; background: var(--main); color: #fff; font: 700 17pt/1.2 Fredoka, Figtree, sans-serif; }
+.is-ink .cal-year { background: #fff; color: var(--strong); box-shadow: inset 0 0 0 0.5mm var(--main); }
+.cal-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 6.5mm; grid-auto-rows: minmax(0, 1fr); gap: 1.3mm; }
+.cal-grid > b { display: flex; align-items: center; justify-content: center; border-radius: 1.8mm; background: var(--strong); color: #fff; font: 700 10.5pt/1 Fredoka, Figtree, sans-serif; }
+.is-ink .cal-grid > b { background: #fff; color: var(--strong); box-shadow: inset 0 0 0 0.4mm var(--strong); }
+.cal-off { display: flex; align-items: center; justify-content: center; border-radius: 2mm; border: 0.3mm dashed var(--border); }
+.cal-off svg { width: 10mm; height: 10mm; opacity: 0.6; }
+.cal-day { box-sizing: border-box; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8mm; padding: 5mm 1.3mm 1.3mm; border: 0.4mm solid var(--border); border-radius: 2mm; background: #fff; color: #231b3d; text-align: center; overflow: hidden; }
+.cal-day[data-day] { cursor: pointer; }
+.cal-day.is-at { box-shadow: 0 0 0 0.9mm var(--strong); }
+.cal-day em { position: absolute; top: 1mm; left: 1.6mm; right: 1.6mm; display: flex; align-items: baseline; justify-content: space-between; font: 700 12pt/1 Fredoka, Figtree, sans-serif; color: var(--strong); }
+.cal-day em small { margin-left: auto; font: 800 7pt/1 Figtree, sans-serif; color: #5e5877; }
+.cal-day > svg { flex: none; width: 7.5mm; height: 7.5mm; opacity: 0.85; }
+.cal-day > span { font: 800 9.2pt/1.14 Figtree, sans-serif; overflow-wrap: anywhere; }
+.cal-day.is-rest { background: var(--soft); }
+.cal-day.is-end { background: var(--main); border-color: var(--main); }
+.cal-day.is-end > span, .cal-day.is-end em, .cal-day.is-end em small { color: #fff; }
+.cal-day.is-end > svg path { stroke: #fff; }
+.is-ink .cal-day.is-rest, .is-ink .cal-day.is-end { background: #fff; border: 0.7mm solid var(--main); }
+.is-ink .cal-day.is-end > span, .is-ink .cal-day.is-end em, .is-ink .cal-day.is-end em small { color: var(--strong); }
+.is-ink .cal-day.is-end > svg path { stroke: var(--strong); }
+.is-kindness .is-4 .cal-day > span { font-size: 12pt; }
+.is-kindness .is-4 .cal-day > svg { width: 11mm; height: 11mm; }
+.is-kindness .is-5 .cal-day > span { font-size: 10.6pt; }
+.is-kindness .is-5 .cal-day > svg { width: 8mm; height: 8mm; }
+.is-6 .cal-day > svg { width: 6mm; height: 6mm; }
+.is-lent .cal-day > span { font-size: 8.4pt; }
+.is-lent .cal-day { padding-top: 5.5mm; }
+.is-chores .cal-day { align-items: stretch; justify-content: flex-start; text-align: left; padding: 6mm 1.6mm 1mm; }
+.cal-day ul { display: grid; gap: 0.9mm; margin: 0; padding: 0; list-style: none; }
+.cal-day li { display: flex; align-items: center; gap: 1.3mm; font: 700 9.3pt/1.05 Figtree, sans-serif; white-space: nowrap; }
+.cal-day li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cal-day li i { flex: none; box-sizing: border-box; width: 3.8mm; height: 3.8mm; border: 0.4mm solid var(--main); border-radius: 0.8mm; background: #fff; }
+.is-6 .cal-day li { font-size: 8.8pt; }
+.is-6 .cal-day ul { gap: 0.45mm; }
+.is-6 .cal-day li i { width: 3.3mm; height: 3.3mm; }
+.cal-when { display: flex; flex-wrap: wrap; gap: 8px; }
+.cal-when input { flex: 1; min-width: 170px; }
+.cal-select { min-height: 48px; padding: 0 12px; border: 2px solid var(--line); border-radius: 14px; background: #fff; color: inherit; font: 800 16px Figtree, sans-serif; }
+.cal-select:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+.cal-days { display: grid; gap: 10px; }
+.cal-days > div > span { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 800; }
+.cal-days > div > div { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-days button { min-height: 40px; padding: 0; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: inherit; font: 800 14px Figtree, sans-serif; cursor: pointer; }
+.cal-days button[aria-pressed="true"] { border-color: #237a2c; background: #e1f7d5; color: #1c6424; }
+.cal-days button:disabled { opacity: 0.4; cursor: default; }
+/* end calendars */
