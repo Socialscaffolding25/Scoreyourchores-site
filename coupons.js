@@ -1,4 +1,4 @@
-/* Chore coupon (US) and voucher (UK) maker. Loaded after printables.js. No tracking, nothing leaves the page. */
+/* Chore coupon (US) and voucher (UK) maker, plus coupons grown-ups give to kids (data-for="kids"). Loaded after printables.js. No tracking, nothing leaves the page. */
 (function () {
   "use strict";
   var K = window.__SYC_KIT;
@@ -59,6 +59,29 @@
       return { title: i[0], icon: i[1] };
     });
 
+  // Treats a grown-up gives a child. Most cost nothing.
+  var treats = [
+    ["Stay up 30 minutes later", "moon"],
+    ["You pick the movie tonight", "film"],
+    ["Skip one chore, you choose", "star"],
+    ["Two extra bedtime stories", "book"],
+    ["You choose what’s for dinner", "table"],
+    ["An hour of anything, just us two", "heart"],
+    ["Bake something with me", "cook"],
+    ["Breakfast in bed", "bed"],
+    ["A trip to the park, you pick", "shoe"],
+    ["Game night, you choose the game", "gamepad"],
+    ["30 extra minutes of screen time", "tablet"],
+    ["Ice cream after dinner", "icecream"],
+    ["You choose the music in the car", "sound"],
+    ["Pajama day, all day", "shirt"],
+    ["Camp out in the living room", "mountain"],
+    ["Invite a friend over", "family"],
+    ["One big hug, any time you like", "heart"],
+  ].map(function (i) {
+    return { title: i[0], icon: i[1] };
+  });
+
   // Opens on whichever day is coming up next. Mother’s Day is in March in the UK and May in the US.
   function nextOccasion(date) {
     var m = date.getMonth() + 1;
@@ -78,7 +101,7 @@
     return name.trim() ? K.esc(name.trim()) : "<i></i>";
   }
 
-  function sheet(s) {
+  function sheet(s, occasions) {
     var many = s.cards.length;
     var html =
       '<div class="sheet sheet-portrait sheet-coupons" style="' + vars("grape") + '"><p class="coupon-cut">Cut along the dashed lines</p><div class="coupon-grid">' +
@@ -95,14 +118,23 @@
   }
 
   function mount(root) {
-    var occasion = nextOccasion(new Date());
+    var kids = root.getAttribute("data-for") === "kids";
+    var list0 = kids ? treats : ideas;
+    var days = occasions;
+    if (kids) {
+      days = {};
+      ["valentines", "birthday", "christmas", "any"].forEach(function (o) {
+        days[o] = { label: occasions[o].label, to: "", line: occasions[o].line };
+      });
+    }
+    var occasion = root.getAttribute("data-occasion") || nextOccasion(new Date());
     var state = {
       occasion: occasion,
-      to: occasions[occasion].to,
-      from: "",
+      to: days[occasion].to,
+      from: kids ? mum + " and Dad" : "",
       buddy: root.getAttribute("data-buddy") || "mochi",
       theme: root.getAttribute("data-theme") || "bubblegum",
-      cards: ideas.slice(0, maxCards),
+      cards: list0.slice(0, maxCards),
       paper: K.defaultPaper(),
     };
     var controls = document.createElement("div");
@@ -117,12 +149,12 @@
 
     function renderControls() {
       var full = state.cards.length >= maxCards;
-      var html = K.field("What’s it for?", K.radios("What’s it for?", "occasion", Object.keys(occasions).map(function (o) { return [o, occasions[o].label]; }), state.occasion));
-      html += K.field("Who’s it for?", '<input type="text" maxlength="14" autocomplete="off" data-k="to" value="' + K.esc(state.to) + '" />');
+      var html = K.field("What’s it for?", K.radios("What’s it for?", "occasion", Object.keys(days).map(function (o) { return [o, days[o].label]; }), state.occasion));
+      html += K.field("Who’s it for?", '<input type="text" maxlength="14" autocomplete="off" data-k="to"' + (kids ? ' placeholder="Your child’s name"' : "") + ' value="' + K.esc(state.to) + '" />');
       html += K.field("Who’s it from?", '<input type="text" maxlength="14" autocomplete="off" data-k="from" placeholder="Leave empty to write it in" value="' + K.esc(state.from) + '" />');
-      var list = ideas.concat(
+      var list = list0.concat(
         state.cards.filter(function (c) {
-          return !ideas.some(function (i) { return i.title === c.title; });
+          return !list0.some(function (i) { return i.title === c.title; });
         })
       );
       html += K.field(
@@ -152,7 +184,7 @@
     }
     function renderSheet() {
       stage.setAttribute("data-paper", state.paper);
-      stage.innerHTML = sheet(state);
+      stage.innerHTML = sheet(state, days);
       fit();
     }
     // Redrawing the controls would drop keyboard focus, so it goes back to the same control.
@@ -193,9 +225,9 @@
       }
       if (b.hasAttribute("data-occasion")) {
         // Follow the day to Mum or Dad, unless someone has typed a name of their own.
-        var untouched = state.to === occasions[state.occasion].to;
+        var untouched = state.to === days[state.occasion].to;
         state.occasion = b.getAttribute("data-occasion");
-        if (untouched) state.to = occasions[state.occasion].to;
+        if (untouched) state.to = days[state.occasion].to;
         all('[data-occasion="' + state.occasion + '"]');
       }
     });
