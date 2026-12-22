@@ -1,4 +1,4 @@
-/* Calendar maker: 40 days of Lent, a month of kindness, or a month of chores.
+/* Calendar maker: 40 days of Lent, 30 days of Ramadan, a month of kindness, or a month of chores.
    Loaded after printables.js. No tracking, nothing leaves the page. */
 (function () {
   "use strict";
@@ -17,8 +17,13 @@
     give: ["Giving", [["Pick a toy to give away", "toys"], ["Pick a book to give away", "book"], ["Give food to a food bank", "gift"], ["Find clothes you’ve outgrown", "shirt"], ["Bake something to share", "cook"], ["Put a coin in a giving jar", "heart"], ["Pick up ten bits of litter", "bin"], ["Put out water for the birds", "plant"], ["Take a treat next door", "gift"], ["Choose who the jar will help", "family"], ["Share a treat", "icecream"]]],
     less: ["Going without", [["One hour without screens", "tablet"], ["No grumbling until lunch", "smile"], ["Give someone the best seat", "car"], ["Let someone else pick the show", "play"], ["Walk instead of driving", "shoe"], ["Turn off lights you don’t need", "sun"], ["Five quiet minutes", "moon"], ["Use less water today", "bath"], ["No screens at the table", "phone"]]],
     pray: ["Prayer and thanks", [["Say thank you for three things", "heart"], ["Say a prayer for a friend", "heart"], ["Pray for someone who is unwell", "heart"], ["Light a candle with a grown-up", "flame"], ["Read a Bible story together", "book"], ["Learn a short prayer", "book"], ["Pray for people far away", "star"], ["Say thank you before you eat", "table"], ["Sing a song you love", "sound"], ["Share the best part of today", "sun"]]],
+    iftar: ["Iftar and family", [["Set the table for iftar", "table"], ["Pass the dates around", "hand"], ["Fill the water jug", "dishes"], ["Help cook one dish", "cook"], ["Clear up after iftar", "sparkle"], ["Take a plate next door", "gift"], ["Ask a grandparent for a story", "phone"], ["Choose tomorrow’s good deed", "star"]]],
+    faith: ["Prayer and Quran", [["Learn a short dua", "book"], ["Say salaam first", "smile"], ["Read Quran with a grown-up", "book"], ["Say Alhamdulillah for three things", "heart"], ["Make dua for a friend", "heart"], ["Lay out the prayer mats", "sparkle"], ["Learn a story about a prophet", "book"], ["Learn one of Allah’s names", "star"], ["Pray together as a family", "family"], ["Make dua for someone unwell", "heart"]]],
   };
   var sundays = [["Go for a family walk", "shoe"], ["Play a game together", "gamepad"], ["Choose a story to share", "book"], ["Call or visit family", "phone"], ["Bake something nice", "cook"], ["Palm Sunday", "plant"]];
+  var fridays = [["Share iftar with someone", "table"], ["Call or visit family", "phone"], ["Cook something together", "cook"], ["Make Eid cards", "edit"], ["Help get ready for Eid", "broom"]];
+  // The first day of fasting that astronomers expect. The moon decides, so the page lets families move it.
+  var ramadans = { 2027: [2027, 1, 8], 2028: [2028, 0, 28], 2029: [2029, 0, 16] };
   // Chore, picture, and the days it starts on (0 is Sunday).
   var chores = [["Make my bed", "bed", "0123456"], ["Set the table", "table", "135"], ["Do the dishes", "dishes", "24"], ["Take out the trash", "bin", "2"], ["Pick up my room", "toys", "6"], ["Put away laundry", "shirt", "0"], ["Feed the pet", "paw", "0123456"], ["Water the plants", "plant", "3"], ["Vacuum", "vacuum", "6"], ["Clean the bathroom", "bath", "6"], ["Sweep the floor", "broom", "4"], ["Homework", "book", "1234"], ["Practice", "sound", "135"], ["Pack my bag", "backpack", "01234"]];
   var mostChores = 8, perDay = 4;
@@ -44,14 +49,17 @@
   }
 
   function mount(root) {
-    var kind = root.getAttribute("data-calendar"), lent = kind === "lent", chore = kind === "chores";
+    var kind = root.getAttribute("data-calendar"), lent = kind === "lent", ramadan = kind === "ramadan", chore = kind === "chores";
     var now = new Date(), first = new Date(now.getFullYear(), now.getMonth() + (now.getDate() > 15 ? 1 : 0), 1);
     if (root.hasAttribute("data-from") && first < new Date(root.getAttribute("data-from") + "T00:00")) first = new Date(root.getAttribute("data-from") + "T00:00");
     var state = {
       name: "", year: first.getFullYear(), month: first.getMonth(), week: american ? 0 : 1, packs: (root.getAttribute("data-packs") || "kind help give").split(" "), own: {}, at: "",
-      chores: chores.slice(0, 5).map(function (c) { return { name: c[0], icon: c[1], days: c[2] }; }), theme: root.getAttribute("data-theme") || "grape", buddy: root.getAttribute("data-buddy") || "mochi", look: "bright", paper: K.defaultPaper(),
+      chores: chores.slice(0, 5).map(function (c) { return { name: c[0], icon: c[1], days: c[2] }; }), theme: root.getAttribute("data-theme") || "grape", buddy: root.getAttribute("data-buddy") || "mochi", look: "bright", paper: K.defaultPaper(), first: 0, length: 30,
     };
     if (lent) state.year = now > easter(now.getFullYear()) ? now.getFullYear() + 1 : now.getFullYear();
+    function moon(year) { var m = ramadans[year]; return new Date(m[0], m[1], m[2]); }
+    if (ramadan) state.year = +Object.keys(ramadans).filter(function (y) { return now < add(moon(y), 31); })[0] || 2029;
+    var offered = lent ? "kind help give less pray" : ramadan ? "kind help give iftar faith" : "kind help give";
     var deck = [];
     // The packs take turns, so a week always has a mix. The first page is the same for everyone; Shuffle changes it.
     function deal(mix) {
@@ -74,6 +82,14 @@
           else if (sunday) list.push({ date: day, text: sundays[(i - 4) / 7][0], icon: sundays[(i - 4) / 7][1], type: "rest" });
           else { list.push({ date: day, text: deck[n % deck.length][0], icon: deck[n % deck.length][1], n: n + 1 }); n += 1; }
         }
+      } else if (ramadan) {
+        d = add(moon(state.year), state.first);
+        for (i = 0; i <= state.length; i += 1) {
+          var date = add(d, i), friday = date.getDay() === 5 && fridays[Math.floor(i / 7)];
+          if (i === state.length) list.push({ date: date, text: "Eid Mubarak!", icon: "moon", type: "end" });
+          else if (friday) list.push({ date: date, text: friday[0], icon: friday[1], type: "rest", n: i + 1 });
+          else { list.push({ date: date, text: deck[n % deck.length][0], icon: deck[n % deck.length][1], n: i + 1 }); n += 1; }
+        }
       } else {
         end = new Date(state.year, state.month + 1, 0).getDate();
         for (i = 1; i <= end; i += 1) {
@@ -93,23 +109,23 @@
     function heading() {
       var who = state.name.trim();
       who = who ? who + (/s$/i.test(who) ? "’ " : "’s ") : "";
-      if (lent) return (who || "Our ") + "Lent Calendar";
+      if (lent || ramadan) return (who || "Our ") + (lent ? "Lent" : "Ramadan") + " Calendar";
       return who + months[state.month] + (chore ? " Chores" : " Kindness Calendar");
     }
     function sheet() {
       var t = K.themes[state.theme], list = squares(), week = lent ? 1 : state.week;
       var gap = (list[0].date.getDay() - week + 7) % 7, rows = Math.ceil((gap + list.length) / 7), html = "", i;
-      var line = lent ? "40 small things to do before Easter. Color each square when it’s done." : chore ? "Check each box when it’s done. A new month is a fresh start." : "One small kind thing a day. Color each square when it’s done.";
+      var line = lent ? "40 small things to do before Easter. Color each square when it’s done." : ramadan ? state.length + " small good things to do before Eid. Color each square when it’s done." : chore ? "Check each box when it’s done. A new month is a fresh start." : "One small kind thing a day. Color each square when it’s done.";
       if (K.colourWord === "Colour") line = line.replace("Color", "Colour");
       if (!american) line = line.replace("Check each box", "Tick each box");
       html += '<div class="sheet ' + (lent ? "sheet-portrait" : "sheet-landscape") + " sheet-cal is-" + kind + " is-" + state.look + '" style="--strong:' + t.strong + ";--main:" + t.main + ";--soft:" + t.soft + ";--page:" + (state.look === "ink" ? "#fff" : t.page) + ";--border:" + t.border + ";--rows:" + rows + '"><div class="sheet-head">' + K.buddySvg(state.buddy, "sheet-buddy") + '<div class="sheet-title"><h2' + (heading().length > 26 ? ' class="is-long"' : "") + ">" + K.esc(heading()) + "</h2><p>" + line + '</p></div><div class="cal-year">' + state.year + "</div></div>";
       html += '<div class="cal-grid is-' + rows + '">';
       for (i = 0; i < 7; i += 1) html += "<b>" + (lent ? weekdays[(i + week) % 7].slice(0, 3) : weekdays[(i + week) % 7]) + "</b>";
-      for (i = 0; i < gap; i += 1) html += '<i class="cal-off">' + (lent && i === 0 ? K.iconSvg("heart", t.main) : "") + "</i>";
+      for (i = 0; i < gap; i += 1) html += '<i class="cal-off">' + ((lent || ramadan) && i === 0 ? K.iconSvg(lent ? "heart" : "moon", t.main) : "") + "</i>";
       list.forEach(function (s) {
         var id = key(s.date), at = state.at === id && !chore;
         if (chore) html += '<div class="cal-day"><em>' + s.date.getDate() + "</em><ul>" + s.chores.map(function (c) { return "<li><i></i><span>" + K.esc(c.name) + "</span></li>"; }).join("") + "</ul></div>";
-        else html += '<div class="cal-day' + (s.type ? " is-" + s.type : "") + (at ? " is-at" : "") + '" data-day="' + id + '"><em>' + (lent ? (s.n || "") + "<small>" + short(s.date) + "</small>" : s.date.getDate()) + "</em>" + K.iconSvg(s.icon, s.type ? t.strong : t.main) + "<span>" + (s.text ? K.esc(s.text) : "&nbsp;") + "</span></div>";
+        else html += '<div class="cal-day' + (s.type ? " is-" + s.type : "") + (at ? " is-at" : "") + '" data-day="' + id + '"><em>' + (lent || ramadan ? (s.n || "") + "<small>" + short(s.date) + "</small>" : s.date.getDate()) + "</em>" + K.iconSvg(s.icon, s.type ? t.strong : t.main) + "<span>" + (s.text ? K.esc(s.text) : "&nbsp;") + "</span></div>";
       });
       for (i = gap + list.length; i < rows * 7; i += 1) html += '<i class="cal-off"></i>';
       return html + '</div><div class="sheet-foot">' + K.footer(t) + "</div></div>";
@@ -130,12 +146,17 @@
     }
     function years() {
       var y = now.getFullYear();
+      if (ramadan) return Object.keys(ramadans).filter(function (n) { return n >= y; }).map(function (n) { return [n, n]; });
       if (lent && now > easter(y)) y += 1;
       return [y, y + 1, y + 2].map(function (n) { return [n, String(n)]; });
     }
     function renderControls() {
       var html = K.field("Name", '<input type="text" maxlength="16" autocomplete="off" data-k="name" placeholder="Leave empty for everyone" value="' + K.esc(state.name) + '" />');
-      html += K.field(lent ? "Year" : "Month", '<div class="cal-when">' + (lent ? "" : choose("Month", "month", months.map(function (m, i) { return [i, m]; }), state.month)) + choose("Year", "year", years(), state.year) + "</div>");
+      html += K.field(lent || ramadan ? "Year" : "Month", '<div class="cal-when">' + (lent || ramadan ? "" : choose("Month", "month", months.map(function (m, i) { return [i, m]; }), state.month)) + choose("Year", "year", years(), state.year) + "</div>");
+      if (ramadan) {
+        html += K.field("First day of fasting", '<div class="cal-when">' + choose("First day of fasting", "first", [-1, 0, 1, 2].map(function (n) { var d = add(moon(state.year), n); return [n, weekdays[d.getDay()] + " " + short(d) + (n ? "" : " (expected)")]; }), state.first) + '</div><p class="maker-note">It depends on the moon, so choose the day your family or mosque follows.</p>');
+        html += K.field("How many days?", K.radios("How many days?", "length", [["29", "29 days"], ["30", "30 days"]], String(state.length)));
+      }
       if (chore) {
         html += K.field("Chores (" + state.chores.length + " of " + mostChores + ")", '<div class="chore-pick">' + chores.map(function (c) {
           var on = state.chores.some(function (x) { return x.name === c[0]; });
@@ -153,7 +174,7 @@
           return "<div><span>" + K.esc(c.name) + "</span><div>" + row + "</div></div>";
         }).join("") + '</div><p class="maker-note">Up to four chores fit on a day. A letter that’s faded means that day is full.</p>');
       } else {
-        html += K.field("What goes in the squares", '<div class="chore-pick">' + Object.keys(packs).filter(function (id) { return lent || (id !== "less" && id !== "pray"); }).map(function (id) {
+        html += K.field("What goes in the squares", '<div class="chore-pick">' + offered.split(" ").map(function (id) {
           var on = state.packs.indexOf(id) >= 0;
           return '<button type="button" aria-pressed="' + on + '" data-pack="' + id + '"' + (on && state.packs.length === 1 ? " disabled" : "") + "><span>" + packs[id][0] + "</span></button>";
         }).join("") + '</div><button type="button" class="button" data-mix>Shuffle the ideas</button>');
@@ -202,6 +223,7 @@
       var k = e.target.getAttribute("data-s");
       if (!k) return;
       state[k] = k === "at" ? e.target.value : Number(e.target.value);
+      if (k === "year") state.first = 0;
       if (k !== "at") state.at = "";
       all("data-s", k);
     });
@@ -252,10 +274,10 @@
         if (!c.days) state.chores.splice(+value[0], 1);
         return all("data-on", value.join("-"));
       }
-      ["week", "theme", "buddy", "look", "paper"].some(function (k) {
+      ["week", "length", "theme", "buddy", "look", "paper"].some(function (k) {
         var v = b.getAttribute("data-" + k);
         if (v === null) return false;
-        state[k] = k === "week" ? Number(v) : v;
+        state[k] = k === "week" || k === "length" ? Number(v) : v;
         all("data-" + k, v);
         return true;
       });
