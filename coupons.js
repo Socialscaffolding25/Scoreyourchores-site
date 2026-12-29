@@ -59,6 +59,37 @@
       return { title: i[0], icon: i[1] };
     });
 
+  // Shown first on the Mother’s Day pages, ahead of the everyday ideas.
+  var forMum = (
+    us
+      ? [
+          ["Breakfast in bed", "cook"],
+          ["Sleep in, we’ll be quiet", "moon"],
+          ["A long bath, nobody knocks", "bath"],
+          ["One big hug, any time you like", "heart"],
+          ["Flowers I picked for you", "plant"],
+          ["You pick the movie tonight", "film"],
+          ["I’ll do one of your chores today", "star"],
+          ["A walk, just you and me", "shoe"],
+          ["A song or a dance, just for you", "sound"],
+          ["A nice photo, no silly faces", "camera"],
+        ]
+      : [
+          ["Breakfast in bed", "cook"],
+          ["A lie-in, and we’ll be quiet", "moon"],
+          ["A long bath, nobody knocks", "bath"],
+          ["One big hug, any time you like", "heart"],
+          ["Flowers I picked for you", "plant"],
+          ["You pick the film tonight", "film"],
+          ["I’ll do one of your jobs today", "star"],
+          ["A walk, just you and me", "shoe"],
+          ["A song or a dance, just for you", "sound"],
+          ["A nice photo, no silly faces", "camera"],
+        ]
+  ).map(function (i) {
+    return { title: i[0], icon: i[1] };
+  });
+
   // Treats a grown-up gives a child. Most cost nothing.
   var treats = [
     ["Stay up 30 minutes later", "moon"],
@@ -120,6 +151,13 @@
   function mount(root) {
     var kids = root.getAttribute("data-for") === "kids";
     var list0 = kids ? treats : ideas;
+    if (!kids && root.getAttribute("data-occasion") === "mothers") {
+      list0 = forMum.concat(
+        ideas.filter(function (c) {
+          return !forMum.some(function (m) { return m.title === c.title; });
+        })
+      );
+    }
     var days = occasions;
     if (kids) {
       days = {};
